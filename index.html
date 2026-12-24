@@ -1,0 +1,1469 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تسريحتي ✨ — التسريحة المناسبة لوجهك</title>
+<meta name="description" content="صوري وجهك أو ارفعي صورة، يختارلك التسريحة المناسبة لوجهك ويعلمك إياها خطوة بخطوة — أو اختاري بنفسك حسب شعرك ووجهك.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFF6F3; --ink:#3B2A32; --muted:#96707E; --card:#FFFFFF;
+  --p1:#E76287; --p2:#9B5DE0; --grad:linear-gradient(135deg,#E76287 0%,#9B5DE0 100%);
+  --line:#F5DDE5; --ok:#2FA36B; --okbg:#E7F7EF; --warn:#D98E04; --warnbg:#FDF3E1;
+  --shadow:0 10px 30px -12px rgba(160,80,120,.25);
+  --r:22px;
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{
+  margin:0; font-family:'Cairo','Segoe UI',Tahoma,Arial,sans-serif;
+  background:
+    radial-gradient(900px 420px at 110% -80px, #FDE7EF 0%, transparent 60%),
+    radial-gradient(900px 420px at -110% 30vh, #EFE4FB 0%, transparent 60%),
+    var(--bg);
+  color:var(--ink); line-height:1.7; min-height:100vh;
+}
+.wrap{max-width:1060px; margin:0 auto; padding:14px clamp(12px,3vw,22px) 60px}
+header.top{
+  position:sticky; top:0; z-index:50; backdrop-filter:blur(10px);
+  background:rgba(255,246,243,.82); border-bottom:1px solid var(--line);
+}
+.topbar{max-width:1060px; margin:0 auto; padding:10px clamp(12px,3vw,22px); display:flex; align-items:center; gap:10px}
+.logo{width:40px;height:40px;border-radius:14px;background:var(--grad);display:grid;place-items:center;font-size:20px;color:#fff;flex:none}
+.brand{font-weight:900; font-size:clamp(1.05rem,3.5vw,1.3rem); letter-spacing:.2px}
+.brand small{display:block;font-weight:600;font-size:.68em;color:var(--muted)}
+.topbtn{margin-inline-start:auto; border:1.5px solid var(--line); background:#fff; color:var(--p1); font-family:inherit; font-weight:800; padding:8px 14px; border-radius:999px; cursor:pointer; font-size:.85rem}
+.topbtn:active{transform:scale(.97)}
+h1.hero{
+  font-size:clamp(1.5rem,5.6vw,2.3rem); font-weight:900; margin:18px 0 6px;
+  background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent;
+}
+p.sub{margin:0 0 20px; color:var(--muted); font-weight:600; font-size:clamp(.9rem,3vw,1.02rem)}
+.mode-grid{display:grid; grid-template-columns:1fr 1fr; gap:14px}
+@media (max-width:640px){ .mode-grid{grid-template-columns:1fr} }
+.mode-card{
+  position:relative; border:0; text-align:inherit; cursor:pointer; font-family:inherit; color:inherit;
+  background:var(--card); border-radius:var(--r); padding:20px 18px; box-shadow:var(--shadow);
+  border:1.5px solid #FBE7EE; transition:.18s; overflow:hidden;
+}
+.mode-card:hover,.mode-card:active{transform:translateY(-2px); border-color:#F2B9CD}
+.mode-card .ic{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:26px;margin-bottom:10px}
+.mode-card .ic.cam{background:linear-gradient(135deg,#FDE0EA,#FBC6D9)}
+.mode-card .ic.hand{background:linear-gradient(135deg,#EDE2FB,#DCC6F7)}
+.mode-card h2{margin:0 0 4px; font-size:clamp(1.05rem,4vw,1.2rem); font-weight:900}
+.mode-card p{margin:0; color:var(--muted); font-size:.88rem; font-weight:600}
+.privacy{
+  margin:18px auto 0; max-width:640px; background:#F3FDF7; border:1.5px solid #CFEEDD; color:#256B49;
+  border-radius:16px; padding:10px 16px; font-size:.82rem; font-weight:700; display:flex; gap:8px; align-items:center;
+}
+/* ---- screens ---- */
+.screen[hidden]{display:none!important}
+.screen-title{display:flex; align-items:center; gap:10px; margin:20px 0 4px}
+.screen-title h2{margin:0; font-size:clamp(1.2rem,4.6vw,1.6rem); font-weight:900}
+.back{border:1.5px solid var(--line); background:#fff; border-radius:12px; width:38px;height:38px; font-size:16px; cursor:pointer; color:var(--p1); font-weight:900; flex:none}
+.hint{color:var(--muted); font-weight:600; font-size:.9rem; margin:0 0 14px}
+/* camera */
+.cam-area{max-width:460px; margin:0 auto}
+.video-box{
+  position:relative; aspect-ratio:3/4; background:#2A1E24; border-radius:var(--r); overflow:hidden;
+  box-shadow:var(--shadow); border:1.5px solid var(--line);
+}
+.video-box video,.video-box canvas{width:100%;height:100%;object-fit:cover;display:block}
+.video-box video{transform:scaleX(-1)}
+.oval-guide{
+  position:absolute; inset:0; margin:auto; width:62%; height:78%;
+  border:2.5px dashed rgba(255,255,255,.75); border-radius:50%; pointer-events:none;
+  box-shadow:0 0 0 100vmax rgba(30,15,22,.35);
+}
+.oval-guide::after{content:"حطي وجهك داخل الدائرة"; position:absolute; bottom:-38px; right:0; left:0; text-align:center; color:#fff; font-weight:700; font-size:.85rem; text-shadow:0 1px 4px rgba(0,0,0,.5)}
+.cam-actions{display:flex; gap:10px; justify-content:center; margin-top:16px; flex-wrap:wrap}
+.btn{
+  border:0; font-family:inherit; font-weight:800; cursor:pointer; border-radius:999px;
+  padding:13px 26px; font-size:clamp(.92rem,3.4vw,1.02rem); transition:.15s; display:inline-flex; align-items:center; gap:8px;
+}
+.btn:active{transform:scale(.97)}
+.btn.primary{background:var(--grad); color:#fff; box-shadow:0 8px 20px -8px rgba(155,93,224,.55)}
+.btn.ghost{background:#fff; color:var(--p1); border:1.5px solid var(--line)}
+.btn.block{width:100%; justify-content:center}
+.shutter{
+  width:74px;height:74px;border-radius:50%;border:5px solid #fff; background:var(--grad); cursor:pointer;
+  box-shadow:0 6px 18px -6px rgba(155,93,224,.6); font-size:28px; color:#fff; display:grid; place-items:center;
+}
+.shutter:active{transform:scale(.94)}
+.upload-note{text-align:center; color:var(--muted); font-size:.85rem; font-weight:600; margin-top:12px}
+.err-box{max-width:460px;margin:10px auto 0;background:#FFF0F3;border:1.5px solid #F8C9D6;color:#A63A57;border-radius:16px;padding:12px 16px;font-size:.86rem;font-weight:700}
+/* analyzing */
+.analyze-box{max-width:460px;margin:30px auto;text-align:center}
+.spinner{width:74px;height:74px;margin:0 auto 14px;border-radius:50%;background:conic-gradient(from 0deg,var(--p1),var(--p2),var(--p1));-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 10px),#000 calc(100% - 9px));mask:radial-gradient(farthest-side,transparent calc(100% - 10px),#000 calc(100% - 9px));animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.analyze-box h3{margin:4px 0 2px;font-weight:900}
+.tip-rot{color:var(--muted);font-weight:600;font-size:.9rem;min-height:44px;transition:.3s}
+.progressbar{height:8px;background:#F6DCE6;border-radius:99px;overflow:hidden;margin:14px 30px}
+.progressbar i{display:block;height:100%;width:35%;background:var(--grad);border-radius:99px;animation:load 1.6s ease-in-out infinite alternate}
+@keyframes load{from{transform:translateX(160%)}to{transform:translateX(-160%)}}
+/* result */
+.myphoto{width:104px;height:104px;border-radius:26px;object-fit:cover;border:3px solid #fff;box-shadow:var(--shadow)}
+.shape-card{
+  display:flex; gap:16px; align-items:center; background:var(--card); border-radius:var(--r);
+  padding:16px; box-shadow:var(--shadow); border:1.5px solid #FBE7EE; margin:14px 0 20px; flex-wrap:wrap;
+}
+.shape-card .face-art{flex:none;width:130px}
+.shape-name{font-weight:900;font-size:clamp(1.15rem,4.5vw,1.4rem);margin:0}
+.shape-desc{color:var(--muted);font-weight:600;font-size:.9rem;margin:4px 0 8px}
+.shape-tips{font-size:.85rem;font-weight:700;margin:0;padding:0;list-style:none}
+.shape-tips li{padding-inline-start:1.35em;position:relative;margin:3px 0}
+.shape-tips li::before{content:"💡";position:absolute;inset-inline-start:0}
+.shape-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.fix-shape{font-size:.78rem;background:#fff;border:1.5px dashed var(--line);border-radius:999px;padding:6px 12px;color:var(--muted);font-weight:800;font-family:inherit;cursor:pointer}
+/* swatches */
+.pickers{display:flex;gap:18px;flex-wrap:wrap;align-items:center;margin:6px 0 14px;font-size:.85rem;font-weight:800;color:var(--muted)}
+.swatches{display:flex;gap:7px}
+.sw{width:26px;height:26px;border-radius:50%;border:2px solid #fff;outline:2px solid transparent;cursor:pointer;transition:.15s;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.sw.on{outline-color:var(--p1);transform:scale(1.12)}
+/* style cards */
+.sec-h{display:flex;align-items:baseline;gap:10px;margin:8px 0 12px}
+.sec-h h3{margin:0;font-weight:900;font-size:clamp(1.05rem,4vw,1.25rem)}
+.sec-h span{color:var(--muted);font-size:.82rem;font-weight:700}
+.styles-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:13px}
+.style-card{
+  background:var(--card);border-radius:var(--r);padding:10px 10px 12px;box-shadow:var(--shadow);cursor:pointer;
+  border:1.5px solid #FBE7EE;transition:.18s;text-align:center;position:relative;font-family:inherit;color:inherit;
+}
+.style-card:hover{transform:translateY(-3px);border-color:#F0B7CC}
+.style-card .art{width:100%;aspect-ratio:1/1.05;background:linear-gradient(180deg,#FDF0F4,#F6EAFB);border-radius:16px;display:grid;place-items:center;overflow:hidden}
+.style-card .art svg{width:92%;height:98%}
+.style-card h4{margin:8px 0 2px;font-weight:900;font-size:.95rem}
+.style-card .meta{display:flex;gap:5px;justify-content:center;flex-wrap:wrap}
+.chip{font-size:.68rem;font-weight:800;border-radius:999px;padding:2px 9px;background:#F7EAF0;color:#A6536F}
+.chip.cut{background:#EFE6FA;color:#7440B6}
+.badge{
+  position:absolute;top:8px;inset-inline-start:8px;font-size:.66rem;font-weight:900;color:#fff;
+  border-radius:999px;padding:3px 9px;background:var(--grad);box-shadow:0 3px 8px -3px rgba(155,93,224,.7)
+}
+.badge.mid{background:linear-gradient(135deg,#F09A50,#E76287)}
+.badge.low{background:#C9B6C1}
+/* manual pickers */
+.pick-group{margin:16px 0 20px}
+.pick-group>.lbl{font-weight:900;margin:0 0 10px;font-size:clamp(1rem,3.8vw,1.1rem)}
+.pick-group>.lbl small{color:var(--muted);font-weight:700;font-size:.8em}
+.opt-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px}
+.opt{
+  background:#fff;border:2px solid #F7E3EA;border-radius:18px;padding:10px 8px;text-align:center;cursor:pointer;
+  font-family:inherit;font-weight:800;font-size:.82rem;color:var(--ink);transition:.15s;
+}
+.opt:hover{border-color:#F0B7CC}
+.opt.on{border-color:var(--p1);background:linear-gradient(180deg,#FFF0F5,#FDE8F0);box-shadow:0 4px 12px -6px rgba(231,98,135,.5)}
+.opt .mini{width:64px;height:64px;margin:0 auto 4px;display:block}
+.opt .mini svg{width:100%;height:100%}
+.sticky-cta{position:sticky;bottom:12px;margin-top:22px}
+/* quiz */
+.quiz-q{font-weight:900;font-size:1.05rem;margin:18px 0 10px}
+.quiz-opts{display:grid;gap:9px}
+.quiz-opts .opt{text-align:start;padding:13px 16px;font-size:.92rem}
+/* detail modal */
+.sheet{position:fixed;inset:0;z-index:100;display:none}
+.sheet.open{display:block}
+.sheet .backdrop{position:absolute;inset:0;background:rgba(40,20,30,.55);backdrop-filter:blur(3px)}
+.sheet .panel{
+  position:absolute;inset-inline:0;bottom:0;top:max(3vh,18px);max-width:680px;margin:0 auto;
+  background:var(--bg);border-radius:28px 28px 0 0;overflow-y:auto;overscroll-behavior:contain;
+  padding:8px clamp(14px,4vw,26px) 34px; box-shadow:0 -12px 40px rgba(0,0,0,.25);
+}
+@media(min-width:700px){.sheet .panel{top:5vh;border-radius:28px}}
+.grab{width:46px;height:5px;border-radius:99px;background:#E3C3D1;margin:6px auto 12px}
+.detail-hero{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.detail-art{width:clamp(150px,38vw,200px);flex:none;background:linear-gradient(180deg,#FDF0F4,#F6EAFB);border-radius:24px;padding:6px}
+.detail-art svg{width:100%;display:block}
+.detail-head{flex:1;min-width:220px}
+.detail-head h3{margin:0 0 6px;font-weight:900;font-size:clamp(1.2rem,5vw,1.5rem)}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.tag{font-size:.74rem;font-weight:800;border-radius:999px;padding:4px 11px;background:#fff;border:1.5px solid var(--line);color:var(--p1)}
+.why-box{background:#fff;border:1.5px solid #FBE7EE;border-radius:18px;padding:13px 16px;margin:14px 0;font-size:.9rem;font-weight:600}
+.why-box b{color:var(--p1)}
+.tools{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0 4px}
+.tool{font-size:.78rem;font-weight:800;background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:5px 12px;color:#7440B6}
+.steps{list-style:none;counter-reset:st;margin:14px 0;padding:0}
+.steps li{
+  counter-increment:st;position:relative;padding:0 0 18px 0;padding-inline-start:52px;margin:0;
+}
+.steps li::before{
+  content:counter(st);position:absolute;inset-inline-start:0;top:0;width:34px;height:34px;border-radius:50%;
+  background:var(--grad);color:#fff;font-weight:900;display:grid;place-items:center;font-size:.95rem;
+  box-shadow:0 4px 10px -4px rgba(155,93,224,.7);
+}
+.steps li::after{
+  content:"";position:absolute;inset-inline-start:16.5px;top:38px;bottom:6px;width:2px;
+  background:repeating-linear-gradient(#F0C9D8 0 5px,transparent 5px 10px);
+}
+.steps li:last-child::after{display:none}
+.steps li b{display:block;font-weight:900}
+.steps li span{color:#6E525E;font-weight:600;font-size:.92rem}
+.hack-box{background:#F3FDF7;border:1.5px solid #CFEEDD;border-radius:18px;padding:13px 16px;font-size:.88rem;font-weight:700;color:#256B49;margin:14px 0}
+.sheet-actions{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+/* toast */
+#toast{
+  position:fixed;bottom:18px;inset-inline:0;margin:auto;width:max-content;max-width:88vw;z-index:200;
+  background:#3B2A32;color:#fff;font-weight:800;font-size:.9rem;border-radius:999px;padding:11px 20px;
+  opacity:0;transform:translateY(12px);transition:.3s;pointer-events:none;text-align:center;
+}
+#toast.show{opacity:1;transform:translateY(0)}
+footer.note{text-align:center;color:var(--muted);font-size:.78rem;font-weight:600;margin-top:34px}
+/* try-on editor */
+.try-wrap{max-width:480px;margin:0 auto}
+.try-wrap canvas{width:100%;height:auto;display:block;border-radius:var(--r);box-shadow:var(--shadow);touch-action:none;cursor:grab;background:#2A1E24}
+.try-controls{max-width:480px;margin:12px auto 0;background:#fff;border:1.5px solid var(--line);border-radius:var(--r);padding:12px 16px}
+.try-slider{display:flex;align-items:center;gap:10px;font-weight:800;margin-top:10px;font-size:.9rem}
+.try-slider input{flex:1;accent-color:var(--p1)}
+.style-card .art canvas{width:100%;height:100%;display:block;border-radius:12px;object-fit:cover}
+.pickers.photo-mode .only-svg{display:none}
+/* print */
+.print-area{display:none}
+@media print{
+  body{background:#fff}
+  body>*{display:none!important}
+  .print-area{display:block!important;padding:0 6mm;font-family:'Cairo',Tahoma,sans-serif}
+  .print-area h1{font-size:22pt;margin:0 0 2mm}
+  .print-area .pmeta{font-size:10pt;color:#777;margin-bottom:4mm}
+  .print-area h2{font-size:14pt;margin:6mm 0 2mm;border-inline-start:4px solid #E76287;padding-inline-start:3mm}
+  .print-area ol{font-size:11pt;line-height:2;padding-inline-start:6mm}
+}
+@media (max-width:380px){
+  .styles-grid{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}
+  .shape-card{gap:12px}
+  .shape-card .face-art{width:104px}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="topbar">
+  <div class="logo">💇‍♀️</div>
+  <div class="brand">تسريحتي<small>التسريحة المناسبة لوجهك ✨</small></div>
+  <button class="topbtn" onclick="goHome()">الرئيسية</button>
+</div></header>
+
+<main class="wrap">
+
+<!-- ================= HOME ================= -->
+<section id="scr-home" class="screen">
+  <h1 class="hero">شنو التسريحة اللي تناسب وجهك؟ 🪞</h1>
+  <p class="sub">صوّري روحك أو حطي صورة لوجهك، ويختارلك التسريحة المناسبة <b>تلقائياً</b> ويعلمك إياها خطوة بخطوة — أو اختاري قصة بنفسك حسب شعرك أو وجهك.</p>
+  <div class="mode-grid">
+    <button class="mode-card" onclick="startAuto()">
+      <div class="ic cam">📸</div>
+      <h2>تصوير تلقائي</h2>
+      <p>صوري روحك أو ارفعي صورة، يحلل وجهك ويغير <b>الشعر بس</b> — تجربي التسريحات على صورتك الحقيقية، نفس وجهك بالضبط، ويعلمك كل تسريحة خطوة بخطوة.</p>
+    </button>
+    <button class="mode-card" onclick="startManual()">
+      <div class="ic hand">✂️</div>
+      <h2>اختيار يدوي</h2>
+      <p>اختاري شكل وجهك ونوع شعرك بنفسك (أو جاوبين اختبار سريع)، ويفرشلك التسريحات والقصات المناسبة إلك.</p>
+    </button>
+  </div>
+  <div class="privacy">🔒 صورك تنحلل داخل جهازك بس — ما تنرفع لأي سيرفر ولا نحفظها بأي مكان.</div>
+</section>
+
+<!-- ================= CAPTURE ================= -->
+<section id="scr-capture" class="screen" hidden>
+  <div class="screen-title"><button class="back" onclick="goHome()" aria-label="رجوع">›</button><h2>صوّري وجهك 📸</h2></div>
+  <p class="hint">خلّي الإضاءة قدام وجهك (باب النافذة أحسن)، طلعي الشعر عن جبهتك ووجهك، وابتسمي 😊</p>
+  <div class="cam-area">
+    <div class="video-box">
+      <video id="cam" autoplay playsinline muted></video>
+      <div class="oval-guide" id="guide"></div>
+    </div>
+    <div class="cam-actions">
+      <button class="shutter" id="shutter" onclick="snap()" title="صوري">📷</button>
+    </div>
+    <div class="cam-actions">
+      <label class="btn ghost" for="file">🖼️ بدالها: ارفعي صورة من جهازك</label>
+      <input type="file" id="file" accept="image/*" hidden onchange="onUpload(this)">
+    </div>
+    <p class="upload-note">ما تشتغل الكاميرا؟ استخدمي زر الرفع فوق ☝️</p>
+    <div class="err-box" id="cam-err" hidden></div>
+  </div>
+</section>
+
+<!-- ================= ANALYZING ================= -->
+<section id="scr-analyze" class="screen" hidden>
+  <div class="analyze-box">
+    <div class="spinner"></div>
+    <h3 id="an-title">نحلل وجهك… 🔍</h3>
+    <p class="tip-rot" id="an-tip"></p>
+    <div class="progressbar"><i></i></div>
+    <button class="btn ghost" onclick="goHome()">إلغاء</button>
+  </div>
+</section>
+
+<!-- ================= RESULT ================= -->
+<section id="scr-result" class="screen" hidden>
+  <div class="screen-title"><button class="back" onclick="goHome()" aria-label="رجوع">›</button><h2>النتيجة ✨</h2></div>
+  <div class="shape-card">
+    <img id="my-photo" class="myphoto" alt="صورتك">
+    <div class="face-art" id="shape-face"></div>
+    <div style="flex:1;min-width:230px">
+      <p class="shape-name" id="shape-name"></p>
+      <p class="shape-desc" id="shape-desc"></p>
+      <ul class="shape-tips" id="shape-tips"></ul>
+      <div class="shape-actions">
+        <button class="fix-shape" onclick="startManual(true)">مش دقيق؟ اختاري شكل وجهك يدوياً ✏️</button>
+      </div>
+    </div>
+  </div>
+  <div class="sec-h"><h3 id="res-title">التسريحات على صورتك 👇</h3><span id="res-count"></span></div>
+  <div class="pickers" id="pickers-row">
+    <span>لون الشعر:</span>
+    <div class="swatches" id="sw-hair"></div>
+    <span class="only-svg" style="display:flex;gap:8px;align-items:center">لون البشرة (للرسومات):</span>
+    <div class="swatches only-svg" id="sw-skin"></div>
+  </div>
+  <div class="styles-grid" id="result-grid"></div>
+  <div class="cam-actions" style="margin-top:22px">
+    <button class="btn primary" onclick="retake()">📸 صورة ثانية</button>
+    <button class="btn ghost" onclick="startManual(true)">✂️ الاختيار اليدوي</button>
+  </div>
+</section>
+
+<!-- ================= MANUAL ================= -->
+<section id="scr-manual" class="screen" hidden>
+  <div class="screen-title"><button class="back" onclick="goHome()" aria-label="رجوع">›</button><h2>اختاري بنفسك ✂️</h2></div>
+  <p class="hint">اختاري شكل وجهك، وبعدها (اختياري) حددي طول شعرك ونوعه، ويفرشلك التسريحات والقصات المناسبة.</p>
+
+  <div class="pick-group">
+    <p class="lbl">1️⃣ شكل وجهك <small>— شوف رسمة كل وجه وقارنيها بوجهك بالمراية</small></p>
+    <div class="opt-grid" id="shape-pick"></div>
+    <button class="fix-shape" style="margin-top:10px" onclick="openQuiz()">🤔 ما تعرفين شكل وجهك؟ جرّبي الاختبار السريع (٤ أسئلة)</button>
+  </div>
+
+  <div id="quiz-box" hidden>
+    <div class="pick-group" style="background:#fff;border:1.5px solid var(--line);border-radius:var(--r);padding:16px 18px">
+      <p class="lbl">🪞 الاختبار السريع <small>— جاوبين بسك واستنتجلك شكل وجهك</small></p>
+      <div id="quiz-content"></div>
+    </div>
+  </div>
+
+  <div class="pick-group">
+    <p class="lbl">2️⃣ طول شعرك الحالي <small>— اختياري</small></p>
+    <div class="opt-grid" id="len-pick"></div>
+  </div>
+  <div class="pick-group">
+    <p class="lbl">3️⃣ نوع شعرك <small>— اختياري</small></p>
+    <div class="opt-grid" id="tex-pick"></div>
+  </div>
+
+  <button class="btn ghost block" id="try-photo-btn" hidden style="margin-top:10px" onclick="tryPhotoFromManual()">📸 جربي التسريحات على صورتك الحقيقية</button>
+  <div class="sticky-cta"><button class="btn primary block" id="manual-go" onclick="showManualResults()">شوفي التسريحات المناسبة إلك ✨</button></div>
+</section>
+
+<!-- ================= TRY-ON ================= -->
+<section id="scr-tryon" class="screen" hidden>
+  <div class="screen-title"><button class="back" onclick="closeTry()" aria-label="رجوع">›</button><h2 id="try-name">على صورتك</h2></div>
+  <p class="hint">هذي صورتك الحقيقية — <b>وجهك ما يتنغير، الشعر بس</b>. اسحبي التسريحة بإصبعك حتى تطلع فوق راسك بالضبط، وستي حجمها من الشريحة، وغيري لونها كيف ما تبين 😍</p>
+  <div class="try-wrap"><canvas id="try-canvas"></canvas></div>
+  <div class="try-controls">
+    <div class="pickers" style="margin:0">
+      <span>لون الشعر:</span>
+      <div class="swatches" id="sw-hair2"></div>
+    </div>
+    <label class="try-slider">🔍 الحجم <input type="range" id="try-size" min="60" max="150" value="100"></label>
+    <div class="cam-actions" style="margin-bottom:0">
+      <button class="btn ghost" onclick="resetTry()">↺ إعادة الضبط</button>
+      <button class="btn primary" onclick="saveTry()">📥 احفظي الصورة</button>
+    </div>
+  </div>
+  <div class="why-box" id="try-why"></div>
+  <p style="font-weight:900;margin:16px 0 0">تحتاجين: 🧰</p>
+  <div class="tools" id="try-tools"></div>
+  <p style="font-weight:900;margin:14px 0 0">الخطوات خطوة بخطوة 👇</p>
+  <ol class="steps" id="try-steps"></ol>
+  <div class="hack-box" id="try-hack"></div>
+  <div class="sheet-actions">
+    <button class="btn primary" onclick="printStyle()">🖨️ اطبعي الخطوات</button>
+    <button class="btn ghost" onclick="closeTry()">‹ كل التسريحات</button>
+  </div>
+</section>
+
+<!-- ================= DETAIL SHEET ================= -->
+<div class="sheet" id="sheet" role="dialog" aria-modal="true">
+  <div class="backdrop" onclick="closeSheet()"></div>
+  <div class="panel">
+    <div class="grab"></div>
+    <div class="detail-hero">
+      <div class="detail-art" id="detail-art"></div>
+      <div class="detail-head">
+        <h3 id="detail-name"></h3>
+        <div class="tags" id="detail-tags"></div>
+        <div class="why-box" id="detail-why"></div>
+        <button class="fix-shape" onclick="closeSheet()">‹ رجوع للتسريحات</button>
+      </div>
+    </div>
+    <p style="font-weight:900;margin:18px 0 0">تحتاجين: 🧰</p>
+    <div class="tools" id="detail-tools"></div>
+    <p style="font-weight:900;margin:14px 0 0">الخطوات خطوة بخطوة 👇</p>
+    <ol class="steps" id="detail-steps"></ol>
+    <div class="hack-box" id="detail-hack"></div>
+    <div class="sheet-actions">
+      <button class="btn primary" onclick="printStyle()">🖨️ اطبعي الخطوات</button>
+      <button class="btn ghost" onclick="closeSheet()">إغلاق</button>
+    </div>
+  </div>
+</div>
+
+<div class="print-area" id="print-area"></div>
+<div id="toast"></div>
+
+<footer class="note">تسريحتي — التحليل تقريبي وهدفه يساعدك تختارين؛ المراية وتجربة الواقع هي الحكم النهائي 💕</footer>
+
+</main>
+
+<script>
+'use strict';
+/* ============ أشكال الوجه ============ */
+const SHAPES = {
+  oval:{ name:'بيضاوي', desc:'وجهك متوازن: الطول أكبر من العرض بنسبة حلوة، والجبهة والفك بنفس العرض تقريباً — هذا الشكل يناسب أغلب التسريحات، إنتي محظوظة!',
+    tips:['جرّبي تقريباً كل شي: الكعكة، الذيل العالي، البوب، والبكسية كلها تشيك بك.',
+      'أبرزي التوازن بالتسريحات المرفوعة اللي تكشف خط الوجه بالكامل.',
+      'الفرق الوسط والجانبي يناسبك — غيّري حسب المزاج.']},
+  round:{ name:'دائري', desc:'عرض وجهك وطوله قريبين من بعض، والخطوط مدورة والخدود ممتلئة — نظرة شبابية حلوة، والمطلوب نضيف طول بصري للوجه.',
+    tips:['اختاري تسريحات تضيف طول: ذيل حصان عالي، كعكة مرتفعة، بنق ستائر.',
+      'خلي الفرق جانبي مو وسط، والحجم أعلى الرأس مو عند الخدود.',
+      'تجنبي القصات الكثيفة عند الوجنتين والبنق الكثيف المستقيم.']},
+  square:{ name:'مربع', desc:'فكك قوي وزاوي، والجبهة والفك بنفس العرض تقريباً — طاقة وقوة بالملامح، والمطلوب نلين الزوايا بحركة ناعمة.',
+    tips:['التموجات والموجات أعداء الزوايا الحادة — تلين الفك بصرياً.',
+      'الضفائر السائبة والبنق الستائر يعطون انسيابية حول الفك.',
+      'تجنبي القصات الحادة المنمقة بطول الفك والوسط المستقيم بدون طبقات.']},
+  oblong:{ name:'طويل / مستطيل', desc:'وجهك أطول بوضوح من عرضه، والملامح ممتدة — نظرة أنيقة، والمطلوب نضيف عرض وحجم عند الجوانب.',
+    tips:['اختاري حجم عند الجوانب: موجات، طبقات، لوب قصير شوي.',
+      'البنق يقصّر الطول البصري — ممتاز إلك.',
+      'تجنبي السحب الكامل للخلف والطول الزايد بدون حجم جانبي.']},
+  heart:{ name:'قلبي', desc:'جبهتك أعرض من فكك وذقنك مدبب — ملامح دقيقة وحلوة، والمطلوب توازن بإضافة امتلاء أسفل الوجه.',
+    tips:['اختاري تسريحات تعطي امتلاء عند الذقن والرقبة: بوب، درجة V، لوب.',
+      'الكعكة العالية والذيل العالي يبرزون الذقن المدبب بأناقة.',
+      'تجنبي الحجم الكبير أعلى الرأس بدون توازن أسفل الوجه.']},
+  diamond:{ name:'ماسي', desc:'خدودك هي أعرض جزء بالوجه، والجبهة والفك أنحف منها — ملامح نادرة ومميزة، والمطلوب موازنة الجبهة مع الفك.',
+    tips:['اختاري غرة أو بنق يوازن الجبهة، وحجم خفيف عند الفك.',
+      'البوب والبكسية والكعكة المنخفضة تشيك بك بأمان.',
+      'تجنبي سحب الشعر كامل للخلف بدون غرة.']},
+  triangle:{ name:'مثلث', desc:'فكك أعرض من جبهتك — نظرة مميزة وأرضية، والمطلوب حجم أعلى الرأس وتخفيف عند الفك.',
+    tips:['اختاري كعكة عالية، ذيل عالي، أو بنق ستائر يعطي عرض للجبهة.',
+      'الطبقات البادئة فوق مستوى الفك تخفف العرض السفلي.',
+      'تجنبي القصات الممتلئة عند الفك والتموجات الكثيفة أسفل الوجه.']}
+};
+const SHAPE_ORDER = ['oval','round','square','oblong','heart','diamond','triangle'];
+
+/* ============ الاختبار السريع ============ */
+const QUIZ = [
+  {q:'١) طول وجهك مقارنة بعرضه؟', opts:[
+    {t:'أطول بوضوح (الطول زايد عن العرض بزيادة واضحة)', w:{oblong:3, diamond:2}},
+    {t:'أطول شوية بس مو بزيادة', w:{oval:2, oblong:1, heart:1}},
+    {t:'تقريباً متساويين (الطول والعرض قريبين)', w:{round:2, square:2, heart:1}}]},
+  {q:'٢) خط الفك والذقن؟', opts:[
+    {t:'حاد وزاوي (تقدرين ترسمين خط مستقيم على الفك)', w:{square:3, oblong:1, triangle:1}},
+    {t:'ناعم ومدور (خط منحني بلا زوايا)', w:{round:3, oval:1, heart:1, diamond:1}}]},
+  {q:'٣) عرض جبهتك مقارنة بأوسع جزء بوجهك (الخدود)؟', opts:[
+    {t:'الجبهة أعرض', w:{heart:3, round:1}},
+    {t:'الخدود أعرض', w:{diamond:3, triangle:2}},
+    {t:'متساويين تقريباً', w:{oval:2, square:2, oblong:1}}]},
+  {q:'٤) شكل ذقنك؟', opts:[
+    {t:'مدبب أو مدبب شوي', w:{heart:2, diamond:2, oval:1}},
+    {t:'مدور أو عريض', w:{round:1, square:2, triangle:1}}]}
+];
+
+/* ============ الألوان ============ */
+const HAIR_COLORS = [
+  {id:'dark',   n:'أسود',      b:'#2A201B', s:'#3F332B'},
+  {id:'brown',  n:'بني',       b:'#5C3A25', s:'#7A5236'},
+  {id:'light',  n:'بني فاتح',  b:'#8B5E3C', s:'#A97C55'},
+  {id:'blonde', n:'ذهبي',      b:'#C99B5F', s:'#E0BC85'},
+  {id:'auburn', n:'أحمر داكن', b:'#7C3A28', s:'#9C5540'}
+];
+const SKINS = [
+  {id:'fair',  n:'فاتحة', b:'#FFD9BE', s:'#F2B393'},
+  {id:'tan',   n:'حنطية', b:'#EEB98E', s:'#D89A6B'},
+  {id:'olive', n:'قمحية', b:'#D9A56F', s:'#BF8A55'},
+  {id:'brown', n:'بنية',  b:'#B67B52', s:'#99623C'},
+  {id:'dark',  n:'داكنة', b:'#8A5A3B', s:'#6E4429'}
+];
+
+/* ============ شاشة التحليل: نصائح تتنقل ============ */
+const AN_TIPS = [
+  'خلي الشعر عن وجهك حتى التحليل يكون أدق…',
+  'الإضاءة الطبيعية تعطي أفضل نتيجة…',
+  'نقيس عرض الجبهة والخدود والفك…',
+  'نقارن طول الوجه بعرضه…',
+  'نقارب على الشكل المناسب 😍'
+];
+
+/* ============ التسريحات والقصات ============ */
+const STYLES = [
+{id:'side-braid', name:'الضفيرة الجانبية السائبة', type:'تسريحة', art:'sideBraid', time:'10 دقائق', diff:'سهلة',
+ lens:['طويل','متوسط'], tex:['ناعم','مموج','كيرلي'],
+ shapes:{round:3,square:3,heart:2,oval:2,triangle:2,oblong:1,diamond:1},
+ why:{round:'الضفيرة الجانبية تزيح كتلة الشعر لجهة وحدة وتخلق خطاً مائلاً يوازن استدارة الوجه ويخليه يبين أطول.',
+      square:'نعومة الضفيرة وخطها المنحني حول الوجه يلينان زوايا الفك الحادة ويضيفان حركة أنثوية.',
+      heart:'الكتلة على الجانب تضيف امتلاء أسفل الوجه فتوازن الجبهة الواسعة والذقن المدبب.',
+      triangle:'الضفيرة ترفع الكتلة عن منطقة الفك الواسع وتوزع الحجم للجانب بشكل متوازن.'},
+ tools:['مشط واسع الأسنان','لاستيك شفاف','مشبك جانبي','بخاخ ماء أو سيروم'],
+ steps:['رطّبي شعرك بخاخ ماء أو سيروم خفيف وامشطيه بمشط واسع حتى ينعدم الشيب — الشعر الناعم أسهل بالضفير وشكله يبقى أطول.',
+  'امشطي كل الشعر لجهة وحدة (الجهة اللي تريحينك) وثبتي الجزء الآخر مؤقتاً بمشبك حتى ما يخربط.',
+  'ابدئي من فوق الكتف: قسّمي الشعر لثلاث خصل، وإذا تبينين ضفيرة فرنسية جانبية أضيفي خصل جديدة من الجانبين مع كل لفة.',
+  'كمّلي الضفيرة العادية حتى الأطراف واربطيها باللاستيك الواسع — اللاستيك الضيق ينقص الشعر ويخلي الضفيرة حادة.',
+  'شدّي خصلات من جوانب الضفيرة بأصابعك بحركة خفيفة حتى تتوسع وتبين عفوية وممتلئة.',
+  'رشّي سبراي تثبيت خفيف من مسافة 20 سم، وخلي خصلتين رفيعتين قدام الوجه للتظليل.'],
+ hack:'إذا شعرك رقيق، رشّي بودرة تكثيف على الضفيرة بعد ما تشدينها — تبان بضعفين كثافة.'},
+
+{id:'bun-high', name:'الكعكة العالية الأنيقة', type:'تسريحة', art:'bunHigh', time:'5-7 دقائق', diff:'سهلة',
+ lens:['طويل','متوسط'], tex:['ناعم','مموج','كيرلي'],
+ shapes:{oval:3,heart:3,diamond:3,square:2,triangle:2,round:1,oblong:1},
+ why:{oval:'الكعكة العالية تكشف خط الوجه المتوازن بالكامل وتضيف طول أنيق فوق الرأس — مثالية للوجه البيضاوي.',
+      heart:'الرفع من أعلى الرأس يبرز الذقن المدبب ويعطي نظرة راقية تناسب جبهتك الواسعة.',
+      diamond:'الكعكة تضيف عرضاً في أعلى الرأس فتوازن الجبهة الضيقة وتخفف بروز الخدود.',
+      square:'ارتفاعها يطيل الوجه ويصرف الانتباه عن قوة الفك.'},
+ tools:['مشط','لاستيك قوي','4-6 بينتات','جل أو سيرم للمعان','سبراي تثبيت'],
+ steps:['امشطي شعرك للخلف تماماً وستّي طبقة رقيقة من الجل أو كريم التصفيف حتى تنعدم الأزهار وتصير النظرة ناعمة.',
+  'اجمعي الشعر بأعلى الرأس (فوق مستوى الأذن) كأنك تعملين ذيل حصان عالي وربطيه باللاستيك القوي.',
+  'لفي الذيل حول نفسه على شكل كعكة ووزّعي الخصل بالتساوي حول المركز.',
+  'ثبتي الكعكة من ٤ جهات بالبينتات — كل بينة تمسك شعر الكعكة وشعر الرأس مية مية حتى تنثبت محكمة.',
+  'مري رشة جل أو سيرم على سطح الكعكة للمعان، وأخرجي خصلتين من قدام الأذنين للنعومة.',
+  'رشي سبراي تثبيت من مسافة 20 سم حتى تدوم التسريحة طول اليوم.'],
+ hack:'الكعكة العالية ترفع ملامح الوجه بصراحة — حطي قراط كبير وأطلعيها للمناسبات.'},
+
+{id:'bun-low', name:'الكعكة المنخفضة الكلاسيكية', type:'تسريحة', art:'bunLow', time:'5-8 دقائق', diff:'سهلة',
+ lens:['طويل','متوسط'], tex:['ناعم','مموج'],
+ shapes:{oval:3,diamond:3,heart:2,oblong:2,round:2,square:1,triangle:1},
+ why:{oval:'الكعكة المنخفضة تبرز رقبة وخط الفك الرشيق بنظرة هادئة وفخمة بنفس الوقت.',
+      diamond:'انخفاض الكتلة عند الرقبة يوازن عرض الخدود ويعطي عرضاً بصرياً للجبهة.',
+      oblong:'الكتلة المنخفضة توزع الحجم لأسفل فيوازن طول الوجه بدون ما تضيف طول إضافي.',
+      round:'الشكل المنحني عند الرقبة يعطي خطاً عمودياً يطيل الوجه.'},
+ tools:['مشط','لاستيك','بينتات','مشبك مزخرف (اختياري)','جل خفيف'],
+ steps:['امشطي شعرك للخلف أو بقسيمة جانبية ناعمة — القسيمة الجانبية تعطي نظرة أنعم من السحب الكامل.',
+  'اجمعي الشعر عند قاعدة الرقبة منخفض وخلف الرأس وربطيه باللاستيك.',
+  'قسّمي الذيل لاثنين واعملي عقدة بسيطة (لفة فوق لفة) قبل ما تلفين الباقي — تعطي ثبات أكثر.',
+  'لفي الباقي حول العقدة على شكل كعكة منخفضة وثبتيها بالبينتات من الأطراف.',
+  'نظفي الخط الأمامي بفرشاة + جل خفيف، وخلي امتلاء خفيف أعلى الرأس بدل السحب الشديد.',
+  'أضيفي مشبك مزخرف أو إكسسوار فوق الكعكة إذا عندك مناسبة.'],
+ hack:'للوجه الطويل: وسّعي كثافة الكعكة (أعرض مو أعلى) حتى توازن طول الوجه.'},
+
+{id:'pony-high', name:'ذيل الحصان العالي', type:'تسريحة', art:'ponyHigh', time:'5 دقائق', diff:'سهلة جداً',
+ lens:['طويل','متوسط','قصير'], tex:['ناعم','مموج','كيرلي'],
+ shapes:{oval:3,diamond:2,heart:2,triangle:2,round:2,square:1,oblong:1},
+ why:{oval:'ذيل الحصان العالي مع نظرة نظيفة يبرز توازن ملامحك بالشكل الكامل.',
+      round:'الرفع العالي يضيف طول بصري لوجهك ويرفع الخدود — نظرة شبابية وأطول.',
+      triangle:'الجمع من أعلى الرأس يعطي حجم للمنطقة العلوية فتوازن الفك الواسع.',
+      diamond:'الشد العالي يبرز عظام الوجه المميزة ويعطي عرضاً أعلى الرأس.'},
+ tools:['فرشاة','لاستيك قوي','جل خفيف','مشبك خفي','سبراي'],
+ steps:['نعّم شعرك بالفرشاة كاملاً ونظف الخطين بجل خفيف حتى ما تبين خصلات ساقطة.',
+  'اميل رأسك للخلف شوي واجمعي الشعر بأعلى الرأس — العلو يعطي شد ورفع للوجه.',
+  'اربطي باللاستيك القوي ورتب الذيل بالفرشاة حتى يصير سلس ومرتب.',
+  'خذي خصل صغيرة من تحت الذيل ولفيها حول اللاستيك حتى يختفي، وثبتي طرفها بمشبك خفي تحت.',
+  'للمظهر الأسمك: اعملي "ذيل دوبل" — لastic بعد ٥ سم من أول لastic، يعطي كثافة ورفع إضافي.',
+  'رشي سبراي وانتهينا — إذا تبين فخامة أكثر، لفي طرف الذيل بالمكواة.'],
+ hack:'ذيل الحصان العالي مع خصلتين قدام الوجه = شكل طول ممتاز للوجه الدائري.'},
+
+{id:'half-up', name:'النصف المرفوع الناعم', type:'تسريحة', art:'halfUp', time:'4 دقائق', diff:'سهلة جداً',
+ lens:['طويل','متوسط','قصير'], tex:['ناعم','مموج','كيرلي'],
+ shapes:{round:3,oblong:3,square:2,oval:2,heart:2,diamond:2,triangle:2},
+ why:{round:'رفع الجزء العلوي يضيف طول للوجه ويخلي الخدود تبان أقل استدارة مع الحفاظ على الحجم الجانبي.',
+      oblong:'الشعر المنسدل عند الجوانب يضيف العرض المطلوب، والرفع العلوي يقصّر الطول البصري.',
+      square:'الحجم أعلى الرأس مع انسدال ناعم عند الفك يوازن الزوايا.',
+      oval:'نظرة عفوية أنثوية تبرز توازن وجهك بدون تعقيد.'},
+ tools:['مشط','لاستيك صغير أو مشبك كليبسي','سبراي خفيف'],
+ steps:['امشطي شعرك طبيعي أو اعملي تموجات خفيفة — النصف المرفوع يبان أحلى على شعر فيه حركة.',
+  'خذي قسم من فوق الرأس (من فوق الأذنين للأعلى) واجمعيه بالخلف.',
+  'اربطيه باللاستيك الصغير أو مشبك كليبسي، ولُف خصل من الذيل حول اللاستيك حتى يختفي.',
+  'شدّي الجزء العلوي فوق اللاستيك بشوي حتى يعطي حجم وتقويس حلو أعلى الرأس.',
+  'خلي الباقي منسدل طبيعي وفك أي عقد بأصابعك بس — لا تمشطي حتى ما تفقد الحركة.',
+  'رشي سبراي خفيف وخلي خصلتين قدام الوجه.'],
+ hack:'للوجه الدائري خلي الفرق جانبي، وللوجه الطويل خليه وسط — نفس التسريحة تختلف بالشكل.'},
+
+{id:'waves', name:'موجات الشاطئ (Beach Waves)', type:'تسريحة', art:'waves', time:'15-20 دقيقة', diff:'متوسطة',
+ lens:['طويل','متوسط'], tex:['ناعم','مموج'],
+ shapes:{square:3,oblong:3,triangle:3,oval:2,diamond:2,heart:2,round:2},
+ why:{square:'الموجات المنحنية تلين زوايا الفك الحادة وتعطي النظرة انسيابية حلوة.',
+      oblong:'حجم الموجات عند الجوانب يضيف العرض المطلوب ويوازن طول الوجه.',
+      triangle:'الموجات عند مستوى الفك تنثر الانتباه وتخفف عرض الفك السفلي.',
+      round:'الموجات الطويلة تحت الخدود تعطي خط عمودي يطيل الوجه.'},
+ tools:['مكواة تمويج أو مكواة عادية','سبراي ملحي','سيروم','مشط واسع','مشبكات تقسيم'],
+ steps:['ابدئي بشعر نظيف وجاف تماماً — المكواة على شعر مبلول تخرب الشعر.',
+  'رشي سبراي ملحي (سبراي الشاطئ) على كامل الشعر حتى يعطي جسم وقبول للتمويج.',
+  'قسّمي الشعر لطبقات وثبتي كل طبقة بمشبك، وابدئي من الطبقة السفلية.',
+  'خذي خصلات بعرض ٣-٤ سم ولفيها بالمكواة بحركة S — خصل لجهة واللي بعدها للجهة الثانية حتى يصير الشكل طبيعي.',
+  'خلي الأطراف بدون لف (متروكة شبه مستقيمة) حتى تبين النظرة عفوية مو كلاسيكية.',
+  'امشطي التموجات بمشط واسع أو أصابعك بس، ورشي سيروم على الأطراف بس حتى ما تنشف.'],
+ hack:'ما عندك مكواة تمويج؟ لفي الشعر حول ربطة قماش أو اعملي ضفيرتين قبل النوم — تستيقظين وموجة جاهزة.'},
+
+{id:'curls', name:'التموجات الكلاسيكية الفخمة', type:'تسريحة', art:'curls', time:'25-30 دقيقة', diff:'متوسطة',
+ lens:['طويل','متوسط'], tex:['ناعم','مموج'],
+ shapes:{oblong:3,square:2,diamond:2,heart:2,oval:2,triangle:2,round:1},
+ why:{oblong:'التموجات الكبيرة تعطي عرض وامتلاء عند الجوانب — أقوى حل بصري للوجه الطويل.',
+      square:'حلقات ناعمة ومنتظمة تلين الفك وتعطي فخامة توازن الزوايا.',
+      diamond:'الحجم حول الفك والجبهة يوازن الشكل الماسي.',
+      heart:'التموجات أسفل الوجه تعطي امتلاء للفك الضيق.'},
+ tools:['مكواة تجعيد','قفاز حراري','سيروم لمعان','مشبكات','سبراي تثبيت'],
+ steps:['حمّي المكواة على حرارة مناسبة لشعرك (ناعم: ١٥٠-١٧٠، كثيف: ١٨٠-٢٠٠) وركّبي القفاز الحراري.',
+  'قسّمي الشعر لطبقات من تحت للأعلى وثبتي الطبقات العلوية بالمشبكات.',
+  'خذي خصلات دقيقة (٢-٣ سم) ولفيها كلها لجهة وحدة (كلها للخارج مثلاً) حتى يصير الشكل كلاسيكي متماسك.',
+  'خلي كل خصل ساخنة تلّيها بأصابعك وثبتيها ملفوفة على أصابعك ثواني حتى تبرد — يعطي حلقة فخمة.',
+  'بعد ما يبرد كامل الشعر، امشطي التموجات بفرشاة ناعمة حتى تصير موجات كبيرة مدموجة.',
+  'رشي سبراي تثبيت، ومري سيروم لمعان على السطح والأطراف.'],
+ hack:'للتثبيت الأقوى: رشي السبراي قبل ما تفكين الخصل من أصابعك.'},
+
+{id:'sleek', name:'الناعم المباشر بجذور مرفوعة', type:'تسريحة', art:'sleek', time:'20 دقيقة', diff:'متوسطة',
+ lens:['طويل','متوسط','قصير'], tex:['ناعم','مموج'],
+ shapes:{oval:3,heart:3,diamond:3,square:2,round:1,oblong:1,triangle:1},
+ why:{oval:'الاستواء والنعومة يكشفان توازن ملامحك بأبهى شكل.',
+      heart:'الفرق الوسط مع خطوط ناعمة يوازن الجبهة الواسعة ويبرز الذقن المدبب.',
+      diamond:'النعومة الملساء تخفف بروز الخدود وتبرز عظام الوجه.',
+      square:'الاستواء مع طبقة خفيفة عند الفك يطيل الوجه ويلين الزوايا.'},
+ tools:['مجفف + فرشاة','مكواة فرد','سيرم مضاد للإزهار','كريم حماية حرارية','مشط ذيل'],
+ steps:['اغسلي شعرك بشامبو ناعم + بلسم، وركّبي كريم حماية حرارية على الشعر الرطب.',
+  'جففي بالمجفف مع فرشاة واسحب الجذور للأعلى والخارج حتى يعطي حجم عند الجذور.',
+  'فردي الخصلات بالمكواة (الحرارة حسب نوع شعرك) وتأكدي من تساوي الأطراف.',
+  'اعملي الفرق اللي يناسبك: وسط للوجه المتوازن والقلبي، جانبي للدائري.',
+  'مري سيروم مضاد للإزهار على الأطراف بس — الجذور خليها بلا شي حتى ما تنقص الحجم.',
+  'ارفعي الجذور بمشط ذيل للخلف ورشي سبراي حجم خفيف حتى يبقى الرفع.'],
+ hack:'الفرق الوسط مع الحواف المشدودة = نظرة النحت — ممتازة للوجه القلبي والماسي.'},
+
+{id:'french-braid', name:'الضفيرة الفرنسية', type:'تسريحة', art:'frenchBraid', time:'10-12 دقيقة', diff:'متوسطة',
+ lens:['طويل','متوسط'], tex:['ناعم','مموج','كيرلي'],
+ shapes:{round:3,square:2,oval:2,heart:2,diamond:2,triangle:2,oblong:1},
+ why:{round:'الخط العمودي المتمركز للضفيرة يطيل الوجه ويخليه أقل استدارة.',
+      square:'الانحناءات الناعمة للضفيرة حول الرأس تلين زوايا الفك.',
+      heart:'الضفيرة تجمع الحجم بمنتصف الرأس فتوازن الجبهة والذقن.',
+      diamond:'الكتلة المتوسطة تملأ الجبهة الضيقة وتوازن الخدود الواسعة.'},
+ tools:['مشط','لاستيك','بخاخ ماء','مشبكات'],
+ steps:['رطّبي شعرك بخاخ ماء وامشطي كل العقد — الضفيرة الفرنسية تحتاج شعر ناعم بلا شيب.',
+  'خذي قسم من أعلى الرأس (من الجبهة للوسط) وقسّميه لثلاث خصل.',
+  'ابدئي ضفيرة عادية لفة وحدة، وبعدها أضيفي خصل جديدة من كل جانب مع كل لفة نزولاً.',
+  'كمّلي النزول حتى الرقبة وبعدها كمّلي ضفيرة عادية عادية حتى الأطراف وربطي.',
+  'شدّي خصلات الضفيرة بيديك حتى تتوسع وتبين ممتلئة.',
+  'اربطي باللاستيك وخبّيه تحت خصل الضفيرة، ورشي سبراي خفيف.'],
+ hack:'إذا كمّلتيها حتى تحت = ضفيرة فرنسية كاملة، وإذا وقفتي بالنص وعملتي كعكة صغيرة بالباقي = تسريحة مناسبات فخمة.'},
+
+{id:'bob', name:'البوب الكلاسيكي', type:'قصة', art:'bob', time:'قصّ عند الصالون', diff:'قصة',
+ lens:['متوسط','قصير'], tex:['ناعم','مموج','كيرلي'],
+ shapes:{oval:3,heart:3,diamond:3,triangle:2,square:1,round:1,oblong:1},
+ why:{oval:'البوب عند مستوى الفك يبرز توازن ملامحك ويعطي نظرة عصرية أنيقة.',
+      heart:'طول البوب عند الفك يعطي امتلاء أسفل الوجه فتوازن الجبهة الواسعة والذقن المدبب.',
+      diamond:'البوب يملأ منطقة الفك الضيقة ويوازن الخدود الواسعة.',
+      oblong:'البوب القصير شوي مع حجم جانبي يقصّر طول الوجه.'},
+ tools:['اتفاق مع الحلاق','فرشاة مستديرة','مجفف','مكواة','سيروم'],
+ steps:['اطلبي من الحلاق بوب بطول مستوى الفك أو أعلى منه بشوي — القياس يتحدد حسب طول ذقنك.',
+  'اطلبي طبقات خفيفة بالأطراف حتى تعطي امتلاء وحركة بدون تخفيف زايد.',
+  'حددي الفرق: وسط للوجه البيضاوي والقلبي، جانبي للمربع والدائري.',
+  'اطلبي بنق ستائرية إذا جبهتك واسعة أو وجهك مربع — تدمج مع البوب بشكل مثالي.',
+  'التصفية اليومية: مجفف + فرشاة مستديرة ولفي الأطراف للداخل حتى يبين شكل البوب.',
+  'الصيانة: تحديد الأطراف كل ٦-٨ أسابيع حتى يبقى الشكل مرتب.'],
+ hack:'البوب يبرز الفك والرقبة — إذا تبين نظرة أنعم اطلبي أطراف مموجة ("بوب مموج").'},
+
+{id:'lob', name:'اللوب (بوب طويل)', type:'قصة', art:'lob', time:'قصّ عند الصالون', diff:'قصة',
+ lens:['متوسط'], tex:['ناعم','مموج','كيرلي'],
+ shapes:{round:3,oval:3,heart:2,square:2,oblong:2,diamond:2,triangle:2},
+ why:{round:'اللوب الطويل (تحت الذقن بشوي) يضيف خطاً عمودياً يطيل الوجه الدائري — أفضل قصة إلك.',
+      oval:'اللوب بين الذقن والكتف يبرز التوازن الطبيعي لوجهك.',
+      oblong:'الطول حتى الكتف مع طبقات جانبية يضيف العرض اللي يحتاجه وجهك.',
+      heart:'اللوب يعطي امتلاء عند مستوى الفك فيوازن الشكل القلبي.'},
+ tools:['اتفاق مع الحلاق','مكواة','سبراي ملحي','سيروم'],
+ steps:['اطلبي لوب طوله بين الذقن والكتف (حوالي ٥ سم فوق الكتف).',
+  'اطلبي طبقات طويلة تبدأ من مستوى الوجه حتى تعطي حركة بدون فراغات.',
+  'للوجه الدائري: خلي الطول تحت الذقن بشوي — يضيف خط عمودي يطيل الوجه.',
+  'اطلبي تمويج خفيف عند الأطراف (تقنيات النقاط) حتى تعطي امتلاء للشعر الرقيق.',
+  'التصفية: مكواة لفة للخارج عند الأطراف أو تمويج فضفاض بحركة S.',
+  'الصيانة كل ٨-١٠ أسابيع حتى يبقى الطول مضبوط.'],
+ hack:'اللوب مع تمويج خارجي عند الفك يعطي وهم عرض للوجه الطويل ورفع للدائري.'},
+
+{id:'layers', name:'الطبقات الطويلة', type:'قصة', art:'layers', time:'قصّ عند الصالون', diff:'قصة',
+ lens:['طويل'], tex:['ناعم','مموج','كيرلي'],
+ shapes:{oval:3,oblong:3,round:2,square:2,heart:2,diamond:2,triangle:2},
+ why:{oval:'الطبقات تعطي حركة وكثافة وتبرز توازن وجهك بدون ما تغير الشكل.',
+      oblong:'الطبقات الجانبية تعطي العرض والحجم اللي يحتاجه الوجه الطويل.',
+      square:'الطبقات الناعمة حول الفك تلين الزوايا وتعطي حركة.',
+      round:'طبقات طويلة تبدأ أسفل الذقن تعطي طول بدون حجم عند الخدود.'},
+ tools:['اتفاق مع الحلاق','سيروم أطراف','مكواة تمويج','سبراي'],
+ steps:['اطلبي طبقات تبدأ أسفل الذقن أو عند الفك — مو فوق الوجه إلا إذا تبينينها قصار.',
+  'للوجه الطويل: اطلبي طبقات جانبية أكثر تعطي عرض، وتجنبي الطول الواحد المستقيم.',
+  'للوجه الدائري: طبقات طويلة بدون حجم عند الخدود، خلي البداية أسفل الذقن.',
+  'اطلبي "تخفيف أطراف بالنقاط" حتى تعطي حركة بدون نقص بالطول.',
+  'التصفية اليومية: سيروم أطراف + تمويج بالمكواة، كل طبقة لجهة.',
+  'الصيانة: أطراف كل ١٠-١٢ أسبوع.'],
+ hack:'الطبقات تعطي كثافة وهمية للشعر الرقيق — واطلبي "طبقات وجه" قدام الوجه للتظليل.'},
+
+{id:'curtain', name:'بنق ستائر (كيرتن بانق)', type:'قصة', art:'curtain', time:'قصّ عند الصالون', diff:'قصة',
+ lens:['طويل','متوسط','قصير'], tex:['ناعم','مموج','كيرلي'],
+ shapes:{round:3,square:3,oblong:3,oval:2,heart:2,diamond:2,triangle:1},
+ why:{round:'ستائر البنق الجانبية تعمل ظلال عمودية على الخدود وتطيل الوجه — أذكى تغيير بدون ما تقصرين شعرك.',
+      square:'الستائر تلين الجبهة والفك بزوايا منحنية ناعمة.',
+      oblong:'البنق يقصّر الطول البصري ويضيف عرضاً للجبهة.',
+      diamond:'البنق يملأ الجبهة الضيقة ويوازن الخدود الواسعة.'},
+ tools:['اتفاق مع الحلاق','مكواة','مشط ذيل','سبراي خفيف'],
+ steps:['اطلبي غرة ستائرية: تنقسم من الوسط وتنسدل على الجانبين بزوايا ناعمة.',
+  'حددي الطول مع الحلاق: من الجبهة حتى عظم الوجه — البنق الأطول يطيل الوجه الدائري أكثر.',
+  'اطلبي طبقات وجه خفيفة حول البنق حتى يندمج مع الشعر.',
+  'للوجه الطويل: بنق أقصر وأكثف حتى يقصّر الوجه بصرياً ويضيف عرض.',
+  'التصفية: لفي البنق بمكواة للخارج (حركة C) حتى ينفتح ويكشف الجبهة بشكل ناعم.',
+  'الصيانة كل ٤-٦ أسابيع حتى يبقى الشكل.'],
+ hack:'البنق الستائر يخفي بروز الجبهة ويوازن الفك — أفضل خيار للوجه المربع والدائري بدون تغيير الطول.'},
+
+{id:'shag', name:'الشاج العفوي', type:'قصة', art:'shag', time:'قصّ عند الصالون', diff:'قصة',
+ lens:['طويل','متوسط'], tex:['مموج','كيرلي','ناعم'],
+ shapes:{square:3,round:2,oval:2,oblong:2,diamond:2,triangle:2,heart:1},
+ why:{square:'طبقات الشاج المنسدلة حول الفك تلين الزوايا بحركة عفوية.',
+      oblong:'الكثافة الجانبية للشاج تعطي عرضاً يوازن طول الوجه.',
+      round:'الشاج بطول فوق الكتف مع بنق يضيف طول وحركة.',
+      diamond:'الحجم حول الجبهة والفك يوازن الشكل الماسي.'},
+ tools:['اتفاق مع الحلاق','سبراي ملحي','مكواة تمويج (للشعر الناعم)'],
+ steps:['اطلبي شاج: طبقات كثيرة من الجذور للأطراف مع بنق ستائر — نظرة عفوية مستوحاة من السبعينات.',
+  'اطلبي تخفيف كثافة إذا شعرك كثيف جداً حتى ما يثقل الشكل.',
+  'للوجه المربع: خلي الطبقات تترتب حول الفك بحركة ناعمة مو حادة.',
+  'التصفية: سبراي ملحي + تمويج بأصابعك — الأصابع أحسن من المشط للشاج.',
+  'خلي التموجات بأحجام مختلفة (خصلات متفاوتة) حتى تبين الطبقات.',
+  'لا تغسلي شعرك كثير — الشاج أحلى بيوم تاني من الغسل.'],
+ hack:'الشاج مثالي للمشغولة — تصفيفه ٣ دقائق أصابع + سبراي وتنتهين.'},
+
+{id:'pixie', name:'البكسية الجريئة', type:'قصة', art:'pixie', time:'قصّ عند الصالون', diff:'قصة',
+ lens:['قصير'], tex:['ناعم','مموج'],
+ shapes:{oval:3,heart:3,diamond:3,square:2,round:1,oblong:1,triangle:1},
+ why:{oval:'البكسية تكشف ملامحك المتوازنة بالكامل — نظرة جسورة وأنيقة.',
+      heart:'حجم أعلى الرأس مع الذقن المدبب يعطي نظرة نحيفة أنيقة.',
+      diamond:'البكسية تبرز عظام الوجه النادرة وتوازن الخدود.',
+      square:'طبقات ناعمة حول الفك تاخذ حدة الزوايا وتعطي أنوثة.'},
+ tools:['اتفاق مع الحلاق','واكس أو كريم تصفيف خفيف','مشط صغير'],
+ steps:['اطلبي بكسية بطول متوسط (ما تكون قصيرة جداً) حتى تبقى قابلة للتصفية بجهات مختلفة.',
+  'للوجه القلبي والماسي: اطلبي حجم أعلى الرأس (تاج) — يوازن الذقن المدبب.',
+  'خلي غرة جانبية طويلة تلمس الوجه حتى تعطي أنوثة وتظليل.',
+  'للوجه المربع: طبقات ناعمة حول الفك مو حادة.',
+  'التصفية: واكس أو كريم خفيف بتمشيط أصابع — ٣ دقائق بس.',
+  'الصيانة كل ٤-٥ أسابيع لأن البكسية تتغير شكلها بسرعة.'],
+ hack:'البكسية تعرض الأقراط وتبرز الرقبة — نظرة جسورة تلمع أكثر إذا بشرتك صافية.'},
+
+{id:'vcut', name:'درجة V بطبقات', type:'قصة', art:'vCut', time:'قصّ عند الصالون', diff:'قصة',
+ lens:['طويل'], tex:['ناعم','مموج','كيرلي'],
+ shapes:{heart:3,oval:2,round:2,square:2,diamond:2,triangle:2,oblong:1},
+ why:{heart:'درجة V تعطي شكل مدبب عند الأطراف يوازن الذقن المدبب بشكل جمالي.',
+      oval:'الطول المدبب يبرز توازن وجهك بنظرة انسيابية.',
+      square:'النهاية المدببة مع طبقات ناعمة تلين الفك.',
+      round:'الطول مع الدرج يضيف خطاً عمودياً يطيل الوجه.'},
+ tools:['اتفاق مع الحلاق','مكواة تمويج','سيروم','سبراي'],
+ steps:['اطلبي درجة V (أو U إذا تبينينها أنعم) مع الحفاظ على أقصى طول ممكن.',
+  'الدرجة تعطي شكل مدبب ورشاقة عند الأطراف — مثالية للوجه القلبي.',
+  'اطلبي طبقات داخلية حتى تعطي حركة بدون تخفيف السطح العلوي.',
+  'للشعر الكثيف: التخفيف الداخلي ضروري حتى ما يبان الشعر ثقيل.',
+  'التصفية: تمويج أطراف لجهة خارج + سيروم على الأطراف.',
+  'الصيانة: أطراف كل ١٠ أسابيع.'],
+ hack:'درجة V مع تمويج كبير = نظرة مصففة للكليبات — خلي الخصلات الأمامية أطول من الباقي بشوي.'}
+];
+</script>
+<script>
+'use strict';
+/* ============ رسومات SVG ============ */
+const FACE_PATHS = {
+  oval:'M100,30 C140,30 152,60 151,94 C150,128 134,152 116,164 C110,168 106,170 100,170 C94,170 90,168 84,164 C66,152 50,128 49,94 C48,60 60,30 100,30 Z',
+  round:'M100,40 C142,40 156,66 155,98 C154,124 142,142 126,152 C117,157 108,158 100,158 C92,158 83,157 74,152 C58,142 46,124 45,98 C44,66 58,40 100,40 Z',
+  square:'M100,36 C140,36 154,62 154,94 C154,116 151,134 143,144 C135,154 119,158 100,158 C81,158 65,154 57,144 C49,134 46,116 46,94 C46,62 60,36 100,36 Z',
+  oblong:'M100,28 C134,28 147,58 146,96 C145,132 135,158 117,170 C111,174 89,174 83,170 C65,158 55,132 54,96 C53,58 66,28 100,28 Z',
+  heart:'M100,30 C144,30 158,58 157,92 C156,120 134,148 108,162 C104,164 96,164 92,162 C66,148 44,120 43,92 C42,58 56,30 100,30 Z',
+  diamond:'M100,46 C122,46 134,52 139,60 C152,74 159,92 156,106 C151,128 130,148 108,161 C104,163 96,163 92,161 C70,148 49,128 44,106 C41,92 48,74 61,60 C66,52 78,46 100,46 Z',
+  triangle:'M100,44 C126,44 137,52 141,62 C147,78 149,94 149,108 C149,126 147,136 141,143 C133,152 117,157 100,157 C83,157 67,152 59,143 C53,136 51,126 51,108 C51,94 53,78 59,62 C63,52 74,44 100,44 Z'
+};
+function smoothClosed(pts){
+  const n = pts.length, mid = (a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2];
+  const m0 = mid(pts[n-1], pts[0]);
+  let d = 'M' + m0[0].toFixed(1) + ',' + m0[1].toFixed(1);
+  for(let i=0;i<n;i++){
+    const p = pts[i], m = mid(p, pts[(i+1)%n]);
+    d += ' Q' + p[0].toFixed(1) + ',' + p[1].toFixed(1) + ' ' + m[0].toFixed(1) + ',' + m[1].toFixed(1);
+  }
+  return d + ' Z';
+}
+function featuresSVG(sk){
+  return `
+  <path d="M66,88 Q78,79 91,86" stroke="#4A3428" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+  <path d="M109,86 Q122,79 134,88" stroke="#4A3428" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+  <path d="M67,103 Q77,95.5 88,103 Q77,110.5 67,103 Z" fill="#FFF6F0"/>
+  <circle cx="77.5" cy="103" r="4.6" fill="#4A3428"/><circle cx="77.5" cy="103" r="2" fill="#241812"/><circle cx="79" cy="101.3" r="1.3" fill="#fff"/>
+  <path d="M67,103 Q77,95.5 88,103" stroke="#241812" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+  <path d="M112,103 Q122,95.5 133,103 Q122,110.5 112,103 Z" fill="#FFF6F0"/>
+  <circle cx="122.5" cy="103" r="4.6" fill="#4A3428"/><circle cx="122.5" cy="103" r="2" fill="#241812"/><circle cx="124" cy="101.3" r="1.3" fill="#fff"/>
+  <path d="M112,103 Q122,95.5 133,103" stroke="#241812" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+  <path d="M99,110 Q104,118 100,123 Q97.5,125 95.5,122" stroke="${sk.s}" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".85"/>
+  <ellipse cx="71" cy="121" rx="7.5" ry="4.5" fill="#F2A0A6" opacity=".4"/>
+  <ellipse cx="129" cy="121" rx="7.5" ry="4.5" fill="#F2A0A6" opacity=".4"/>
+  <path d="M88,139 Q94,134.5 100,138 Q106,134.5 112,139 Q106,148.5 100,147.5 Q94,148.5 88,139 Z" fill="#D96C75"/>
+  <path d="M92,142 Q100,144 108,142" stroke="#fff" stroke-width="1.6" fill="none" opacity=".5" stroke-linecap="round"/>`;
+}
+function bodySVG(sk){
+  return `
+  <path d="M87,150 L87,176 Q87,183 79,187 L121,187 Q113,183 113,176 L113,150 Z" fill="${sk.s}"/>
+  <path d="M52,210 L52,204 C52,194 68,188 84,186 L116,186 C132,188 148,194 148,204 L148,210 Z" fill="#C77BA6"/>
+  <path d="M62,210 C72,200 84,194 100,194 C116,194 128,200 138,210 Z" fill="#B3688F" opacity=".35"/>`;
+}
+function longMass(c, o){
+  const e = o.edge || 'straight', endY = o.endY, topY = o.topY || 22;
+  const xl = o.xl || 42, xr = o.xr || 158;
+  const pts = [];
+  pts.push([xl, endY-8], [xl-3, 118], [xl+5, 62], [74, topY+7], [100, topY], [126, topY+7], [xr-5, 62], [xr+3, 118], [xr, endY-8]);
+  if(e === 'v'){
+    pts.push([xr-2, endY+2], [126, endY+8], [100, endY+16], [74, endY+8], [xl+2, endY+2]);
+  } else {
+    const n = 9;
+    for(let i=1;i<n;i++){
+      const t = i/n, x = xr + (xl-xr)*t;
+      let y = endY;
+      if(e==='wave')   y = endY + Math.sin(t*Math.PI*4)*7;
+      else if(e==='curl') y = endY + Math.sin(t*Math.PI*6)*8;
+      else if(e==='layered') y = endY + Math.sin(t*Math.PI*3)*11;
+      else if(e==='bob') y = endY - Math.pow(Math.abs(t-.5)*2,2)*16;
+      else y = endY + Math.sin(t*Math.PI)*6;
+      pts.push([x, y]);
+    }
+  }
+  let hi = '';
+  if(o.hi !== false){
+    hi = `<path d="M${xl+12},${endY-20} C${xl},118 ${xl+6},84 ${xl+20},58" stroke="${c.s}" stroke-width="5" fill="none" opacity=".55" stroke-linecap="round"/>
+    <path d="M${xr-12},${endY-20} C${xr},118 ${xr-6},84 ${xr-20},58" stroke="${c.s}" stroke-width="5" fill="none" opacity=".55" stroke-linecap="round"/>`;
+  }
+  return `<path d="${smoothClosed(pts)}" fill="${c.b}" stroke="${c.s}" stroke-width="1.5"/>${hi}`;
+}
+function capSVG(c, rx, ry, cy){
+  return `<ellipse cx="100" cy="${cy||62}" rx="${rx||48}" ry="${ry||44}" fill="${c.b}" stroke="${c.s}" stroke-width="1.5"/>`;
+}
+function braidChain(pts, c, r0, r1, tie){
+  const n = pts.length; let out = '';
+  for(let i=0;i<n;i++){
+    const r = r0 + (r1-r0)*(i/(n-1));
+    out += `<circle cx="${pts[i][0]}" cy="${pts[i][1]}" r="${r.toFixed(1)}" fill="${c.b}" stroke="${c.s}" stroke-width="1.2"/>`;
+  }
+  if(tie) out += `<circle cx="${pts[n-1][0]}" cy="${pts[n-1][1]}" r="${(r1+2).toFixed(1)}" fill="${c.s}"/>`;
+  return out;
+}
+function arcPts(x0,y0,x1,y1,n,lift){
+  const pts = [];
+  for(let i=0;i<n;i++){
+    const t = i/(n-1);
+    const x = x0+(x1-x0)*t;
+    const y = y0+(y1-y0)*t - Math.sin(t*Math.PI)*lift;
+    pts.push([x,y]);
+  }
+  return pts;
+}
+function frontSweep(c, side){
+  const d1 = 'M100,32 C84,34 72,44 66,62 C63,74 64,84 68,92 C64,74 72,52 98,40 Z';
+  const d2 = 'M100,32 C116,34 128,44 134,62 C137,74 136,84 132,92 C136,74 128,52 102,40 Z';
+  return `<path d="${side==='l'?d1:d2}" fill="${c.b}" stroke="${c.s}" stroke-width="1"/>`;
+}
+function hairlineArc(c, innerY){
+  innerY = innerY || 54;
+  return `<path d="M62,86 C64,56 78,38 100,36 C122,38 136,56 138,86 C136,${innerY+10} 120,${innerY} 100,${innerY} C80,${innerY} 64,${innerY+10} 62,86 Z" fill="${c.b}"/>`;
+}
+const ART = {
+  cap: c => ({ back: capSVG(c), front: hairlineArc(c, 54) }),
+  bunHigh: c => ({ back: capSVG(c) + `<circle cx="100" cy="21" r="20" fill="${c.b}" stroke="${c.s}" stroke-width="1.5"/>`,
+    front: hairlineArc(c, 56),
+    extra: `<path d="M84,34 Q100,42 116,34" stroke="${c.s}" stroke-width="4" fill="none" opacity=".7" stroke-linecap="round"/>` }),
+  bunLow: c => ({ back: capSVG(c) + longMass(c, {endY:152, topY:26, xl:54, xr:146, edge:'wave'}) + `<circle cx="100" cy="170" r="15" fill="${c.b}" stroke="${c.s}" stroke-width="1.5"/>`,
+    front: hairlineArc(c, 56) }),
+  ponyHigh: c => ({ back: capSVG(c) + `<path d="M118,36 C138,10 172,16 174,44 C176,66 164,88 148,102 C158,80 160,58 148,48 C140,41 128,37 118,36 Z" fill="${c.b}" stroke="${c.s}" stroke-width="1.5"/>`,
+    front: hairlineArc(c, 56),
+    extra: `<ellipse cx="121" cy="38" rx="8" ry="5" fill="${c.s}" transform="rotate(-25 121 38)"/>` }),
+  halfUp: c => ({ back: capSVG(c) + longMass(c, {endY:190, topY:24, edge:'wave'}),
+    front: hairlineArc(c, 54) + `<path d="M76,58 Q86,46 97,40" stroke="${c.s}" stroke-width="2.5" fill="none" opacity=".65" stroke-linecap="round"/><path d="M124,58 Q114,46 103,40" stroke="${c.s}" stroke-width="2.5" fill="none" opacity=".65" stroke-linecap="round"/>`,
+    extra: `<circle cx="100" cy="33" r="9" fill="${c.b}" stroke="${c.s}" stroke-width="1.5"/><ellipse cx="100" cy="41" rx="9" ry="4.5" fill="${c.s}"/>` }),
+  sleek: c => ({ back: longMass(c, {endY:196, topY:22, edge:'straight'}),
+    front: hairlineArc(c, 52) + `<path d="M100,36 L100,54" stroke="${c.s}" stroke-width="2" stroke-linecap="round" opacity=".8"/>` }),
+  waves: c => ({ back: longMass(c, {endY:188, topY:22, edge:'wave'}),
+    front: hairlineArc(c, 50) }),
+  curls: c => ({ back: longMass(c, {endY:182, topY:22, edge:'curl', hi:false}) + `<circle cx="50" cy="168" r="10" fill="${c.b}" stroke="${c.s}" stroke-width="1.2"/><circle cx="150" cy="168" r="10" fill="${c.b}" stroke="${c.s}" stroke-width="1.2"/>`,
+    front: hairlineArc(c, 50) }),
+  frenchBraid: c => ({ back: capSVG(c) + longMass(c, {endY:186, topY:24, edge:'wave'}),
+    front: hairlineArc(c, 54),
+    extra: braidChain(arcPts(70,50,130,50,7,26), c, 7, 7) }),
+  sideBraid: c => ({ back: longMass(c, {endY:190, topY:22, xl:50, xr:166, edge:'wave'}) + braidChain([[158,74],[164,100],[160,126],[164,152],[159,174]], c, 9, 5, true),
+    front: hairlineArc(c, 52) }),
+  bob: c => ({ back: longMass(c, {endY:150, topY:26, xl:54, xr:146, edge:'bob'}),
+    front: hairlineArc(c, 54) }),
+  lob: c => ({ back: longMass(c, {endY:164, topY:24, xl:52, xr:148, edge:'bob'}),
+    front: hairlineArc(c, 54) }),
+  layers: c => ({ back: longMass(c, {endY:192, topY:22, edge:'layered'}),
+    front: hairlineArc(c, 52) }),
+  curtain: c => ({ back: longMass(c, {endY:194, topY:22, edge:'straight'}),
+    front: `<path d="M100,32 C86,34 74,46 70,70 C68,86 72,96 76,104 C71,82 79,58 100,42 Z" fill="${c.b}" stroke="${c.s}" stroke-width="1"/>
+      <path d="M100,32 C114,34 126,46 130,70 C132,86 128,96 124,104 C129,82 121,58 100,42 Z" fill="${c.b}" stroke="${c.s}" stroke-width="1"/>` }),
+  shag: c => ({ back: longMass(c, {endY:178, topY:24, xl:48, xr:152, edge:'layered', hi:false}),
+    front: `<path d="M100,32 C84,34 72,48 69,72 C67,86 71,95 75,102 C70,80 78,56 100,42 Z" fill="${c.b}" stroke="${c.s}" stroke-width="1"/>
+      <path d="M100,32 C116,34 128,48 131,72 C133,86 129,95 125,102 C130,80 122,56 100,42 Z" fill="${c.b}" stroke="${c.s}" stroke-width="1"/>
+      <path d="M78,38 C86,32 100,30 108,31 C98,35 88,40 82,46 Z" fill="${c.b}" stroke="${c.s}" stroke-width="1"/>` }),
+  pixie: c => ({ back: capSVG(c, 44, 40, 58),
+    front: `<path d="M100,28 C76,32 60,50 58,76 C57,88 61,96 66,100 C61,82 69,58 92,44 C98,40 107,36 110,33 Z" fill="${c.b}" stroke="${c.s}" stroke-width="1"/>` }),
+  vCut: c => ({ back: longMass(c, {endY:186, topY:22, edge:'v'}),
+    front: hairlineArc(c, 52) })
+};
+function styleSVG(shapeKey, artKey, hairColorId, skinId){
+  const c = HAIR_COLORS.find(h => h.id === hairColorId) || HAIR_COLORS[1];
+  const sk = SKINS.find(s => s.id === skinId) || SKINS[0];
+  const art = (ART[artKey] || ART.cap)(c, sk, shapeKey);
+  return `<svg viewBox="0 0 200 210" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+    ${art.back || ''}
+    ${bodySVG(sk)}
+    <path d="${FACE_PATHS[shapeKey] || FACE_PATHS.oval}" fill="${sk.b}" stroke="${sk.s}" stroke-width="1.2"/>
+    ${featuresSVG(sk)}
+    ${art.front || ''}
+    ${art.extra || ''}
+  </svg>`;
+}
+</script>
+<script>
+'use strict';
+/* ============ منطق التطبيق ============ */
+const $ = id => document.getElementById(id);
+const SCRIPTS = [
+  'https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.15/dist/face-api.js',
+  'https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js'
+];
+const MODEL_BASES = [
+  'https://cdn.jsdelivr.net/gh/vladmandic/face-api@master/model',
+  'https://justadudewhohacks.github.io/face-api.js/models'
+];
+const state = {
+  screen:'home', shape:null, lastShape:null, lastFilters:null, lastPhoto:null,
+  hairColor: localStorage.getItem('th_hair') || 'brown',
+  skin: localStorage.getItem('th_skin') || 'tan',
+  manual:{ shape:null, len:null, tex:null },
+  quizIdx:0, quizScore:{},
+  photoMode:false, baseCanvas:null, landmarks:null, anchor:null, crop:null,
+  try:{dx:0, dy:0, u:1}
+};
+let stream = null, apiReady = false;
+
+function toast(msg){
+  const t = $('toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(t._h); t._h = setTimeout(()=>t.classList.remove('show'), 3200);
+}
+function showScreen(id){
+  ['scr-home','scr-capture','scr-analyze','scr-result','scr-manual','scr-tryon'].forEach(s => $(s).hidden = (s !== id));
+  state.screen = id;
+  if(id !== 'scr-capture') stopCamera();
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+function goHome(){ showScreen('scr-home'); }
+
+/* ============ الكاميرا والرفع ============ */
+function startAuto(){ showScreen('scr-capture'); startCamera(); }
+async function startCamera(){
+  const err = $('cam-err'); err.hidden = true;
+  stopCamera();
+  if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+    err.hidden = false;
+    err.textContent = 'المتصفح ما يدعم الكاميرا من ملف محلي — استخدمي زر الرفع 🖼️ أو افتحي الملف بمتصفح مثل Chrome.';
+    return;
+  }
+  try{
+    stream = await navigator.mediaDevices.getUserMedia({video:{facingMode:'user', width:{ideal:1280}, height:{ideal:960}}, audio:false});
+    $('cam').srcObject = stream;
+  }catch(e){
+    err.hidden = false;
+    err.textContent = 'ما قدرنا نشغل الكاميرا (' + e.name + '). ارفعي صورة من جهازك بالزر تحت، أو اعطي إذن الكاميرا للمتصفح من الإعدادات.';
+  }
+}
+function stopCamera(){ if(stream){ stream.getTracks().forEach(t => t.stop()); stream = null; } }
+function snap(){
+  const v = $('cam');
+  if(!v.videoWidth){ toast('الكاميرا بعد ما جهزت، انتظري ثانية…'); return; }
+  const w = 720, h = Math.max(1, Math.round(720 * v.videoHeight / v.videoWidth));
+  const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+  const ctx = cv.getContext('2d');
+  ctx.translate(w,0); ctx.scale(-1,1);
+  ctx.drawImage(v,0,0,w,h);
+  state.lastPhoto = cv.toDataURL('image/jpeg',.85);
+  analyzePhoto(cv);
+}
+function onUpload(input){
+  const f = input.files && input.files[0]; if(!f) return;
+  stopCamera();
+  const img = new Image();
+  const url = URL.createObjectURL(f);
+  img.onload = ()=>{
+    const max = 800, s = Math.min(1, max/Math.max(img.width,img.height));
+    const cv = document.createElement('canvas');
+    cv.width = Math.max(1, Math.round(img.width*s)); cv.height = Math.max(1, Math.round(img.height*s));
+    cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);
+    state.lastPhoto = cv.toDataURL('image/jpeg',.85);
+    URL.revokeObjectURL(url);
+    input.value = '';
+    analyzePhoto(cv);
+  };
+  img.onerror = ()=>{ URL.revokeObjectURL(url); toast('ما قدرنا نفتح الصورة، جربي صورة ثانية'); };
+  img.src = url;
+}
+function retake(){ showScreen('scr-capture'); startCamera(); }
+
+/* ============ التحليل الذكي ============ */
+function loadScript(src){
+  return new Promise((res, rej)=>{ const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+}
+async function ensureAPI(){
+  if(apiReady && window.faceapi) return true;
+  const pairs = [[SCRIPTS[0],MODEL_BASES[0]], [SCRIPTS[1],MODEL_BASES[1]]];
+  for(const [src, base] of pairs){
+    try{
+      if(!window.faceapi) await loadScript(src);
+      if(!window.faceapi) continue;
+      await Promise.all([
+        faceapi.nets.tinyFaceDetector.loadFromUri(base),
+        faceapi.nets.faceLandmark68Net.loadFromUri(base)
+      ]);
+      apiReady = true;
+      return true;
+    }catch(e){ /* نجرب البديل */ }
+  }
+  return false;
+}
+function classifyFace(p){
+  const d = (a,b)=>Math.hypot(p[a].x-p[b].x, p[a].y-p[b].y);
+  const browY = (p[21].y + p[22].y)/2;
+  const faceLen = (p[8].y - browY) / 0.6667;
+  const cheekW = (d(1,15) + d(2,14))/2;
+  const jawW = d(4,12);
+  const foreheadW = d(19,24) * 1.08;
+  if(cheekW < 1 || faceLen < 1) return 'oval';
+  const lenRatio = faceLen/cheekW, jawRatio = jawW/cheekW, fhRatio = foreheadW/cheekW;
+  if(lenRatio >= 1.62) return (fhRatio < .88 && jawRatio < .82) ? 'diamond' : 'oblong';
+  if(lenRatio <= 1.28) return jawRatio >= .93 ? 'square' : 'round';
+  if(fhRatio >= 1.04 && jawRatio <= .8) return 'heart';
+  if(fhRatio <= .88 && jawRatio <= .85) return 'diamond';
+  if(fhRatio <= .9 && jawRatio >= .9) return 'triangle';
+  if(jawRatio >= .93) return 'square';
+  return 'oval';
+}
+async function analyzePhoto(cv){
+  showScreen('scr-analyze');
+  const tipEl = $('an-tip'); let ti = 0;
+  tipEl.textContent = AN_TIPS[0];
+  const rot = setInterval(()=>{ ti = (ti+1) % AN_TIPS.length; tipEl.textContent = AN_TIPS[ti]; }, 2200);
+  let shape = null;
+  try{
+    if(await ensureAPI()){
+      const det = await faceapi.detectSingleFace(cv, new faceapi.TinyFaceDetectorOptions({inputSize:416, scoreThreshold:.4})).withFaceLandmarks();
+      if(det){
+        state.baseCanvas = cv;
+        state.landmarks = det.landmarks.positions;
+        state.anchor = headAnchor(state.landmarks, cv.width, cv.height);
+        state.photoMode = true;
+        shape = classifyFace(det.landmarks.positions);
+      }
+    }
+  }catch(e){ shape = null; }
+  clearInterval(rot);
+  if(shape){ showResult(shape, null, true); }
+  else {
+    state.baseCanvas = cv;
+    state.landmarks = null;
+    state.anchor = headAnchor(null, cv.width, cv.height);
+    showScreen('scr-manual'); renderManual(); openQuiz();
+    toast('ما قدرنا نحلل الصورة تلقائياً (احتمال ما يوجد إنترنت أو الوجه مو واضح) — جاوبين الاختبار السريع، أو جرّب التسريحات على صورتك مباشرة 👇');
+  }
+}
+
+/* ============ النتائج ============ */
+function scoreStyles(shape, f){
+  return STYLES.map(st=>{
+    let sc = (st.shapes[shape] || 0) * 10;
+    if(f){
+      if(f.len) sc += st.lens.includes(f.len) ? 4 : -3;
+      if(f.tex) sc += st.tex.includes(f.tex) ? 3 : -2;
+    }
+    return {st, sc};
+  }).sort((a,b)=>b.sc - a.sc);
+}
+function styleCardHTML(st, shape){
+  const s = st.shapes[shape] || 0;
+  const badge = s >= 3 ? ['', 'مثالية لوجهك'] : s === 2 ? ['mid', 'مناسبة لوجهك'] : ['low', 'تقدرين تجربينها'];
+  return `<button class="style-card" onclick="openDetail('${st.id}')">
+    <span class="badge ${badge[0]}">${badge[1]}</span>
+    <div class="art">${styleSVG(shape, st.art, state.hairColor, state.skin)}</div>
+    <h4>${st.name}</h4>
+    <div class="meta"><span class="chip ${st.type==='قصة'?'cut':''}">${st.type}</span><span class="chip">⏱ ${st.time}</span></div>
+  </button>`;
+}
+function showResult(shape, filters, usePhoto, stay){
+  state.lastShape = shape; state.lastFilters = filters;
+  state.shape = shape;
+  const photoMode = !!(usePhoto && state.baseCanvas);
+  state.photoMode = photoMode;
+  const S = SHAPES[shape];
+  const photo = $('my-photo');
+  photo.hidden = !(photoMode && state.lastPhoto);
+  if(photoMode && state.lastPhoto) photo.src = state.lastPhoto;
+  $('shape-face').innerHTML = styleSVG(shape,'halfUp',state.hairColor,state.skin);
+  $('shape-name').textContent = 'شكل وجهك: ' + S.name;
+  $('shape-desc').textContent = S.desc;
+  $('shape-tips').innerHTML = S.tips.map(t=>`<li>${t}</li>`).join('');
+  $('res-title').textContent = photoMode ? 'جربي التسريحات على صورتك 👇' : 'التسريحات المناسبة لوجهك 💕';
+  const list = scoreStyles(shape, filters);
+  $('res-count').textContent = list.length + ' اقتراح مرتبة من الأنسب';
+  $('pickers-row').classList.toggle('photo-mode', photoMode);
+  $('result-grid').innerHTML = list.map(x=> photoMode ? photoCardHTML(x.st, shape) : styleCardHTML(x.st, shape)).join('');
+  renderSwatches();
+  if(!stay) showScreen('scr-result');
+  if(photoMode){ buildCrop(); renderTryGrid(list); }
+}
+function renderSwatches(){
+  const mk = (arr, cur, fn) => arr.map(o=>`<button class="sw ${o.id===cur?'on':''}" style="background:${o.b}" title="${o.n}" onclick="${fn}('${o.id}')"></button>`).join('');
+  $('sw-hair').innerHTML = mk(HAIR_COLORS, state.hairColor, 'setHair');
+  const sh2 = $('sw-hair2'); if(sh2) sh2.innerHTML = mk(HAIR_COLORS, state.hairColor, 'setHair');
+  $('sw-skin').innerHTML = mk(SKINS, state.skin, 'setSkin');
+}
+function setHair(id){ state.hairColor = id; localStorage.setItem('th_hair', id); renderSwatches(); refreshArts(); }
+function setSkin(id){ state.skin = id; localStorage.setItem('th_skin', id); renderSwatches(); refreshArts(); }
+function refreshArts(){
+  if(state.screen === 'scr-tryon' && state.openStyleId){
+    renderTryEditor();
+    if(state.lastShape) showResult(state.lastShape, state.lastFilters, state.photoMode, true);
+  } else if(state.lastShape){
+    showResult(state.lastShape, state.lastFilters, state.photoMode, false);
+  }
+  if($('sheet').classList.contains('open') && state.openStyleId) fillDetail(STYLES.find(s=>s.id===state.openStyleId));
+}
+
+/* ============ الوضع اليدوي ============ */
+function startManual(){ state.screen='manual'; showScreen('scr-manual'); renderManual(); }
+function renderManual(){
+  $('shape-pick').innerHTML = SHAPE_ORDER.map(k=>`
+    <button class="opt ${state.manual.shape===k?'on':''}" onclick="pickShape('${k}')">
+      <span class="mini">${styleSVG(k,'cap',state.hairColor,state.skin)}</span>${SHAPES[k].name}
+    </button>`).join('');
+  $('len-pick').innerHTML = ['قصير','متوسط','طويل'].map(l=>`<button class="opt ${state.manual.len===l?'on':''}" onclick="pickLen('${l}')">${l}</button>`).join('');
+  $('tex-pick').innerHTML = ['ناعم','مموج','كيرلي'].map(t=>`<button class="opt ${state.manual.tex===t?'on':''}" onclick="pickTex('${t}')">${t}</button>`).join('');
+  const tb = $('try-photo-btn'); if(tb) tb.hidden = !state.lastPhoto;
+}
+function pickShape(k){ state.manual.shape = k; renderManual(); }
+function pickLen(l){ state.manual.len = state.manual.len===l ? null : l; renderManual(); }
+function pickTex(t){ state.manual.tex = state.manual.tex===t ? null : t; renderManual(); }
+function showManualResults(){
+  if(!state.manual.shape){
+    toast('اختاري شكل وجهك أول، أو جاوبين الاختبار السريع 🪞');
+    openQuiz(); return;
+  }
+  const f = (state.manual.len || state.manual.tex) ? {len:state.manual.len, tex:state.manual.tex} : null;
+  showResult(state.manual.shape, f, false);
+}
+
+/* ============ الاختبار السريع ============ */
+function openQuiz(){
+  $('quiz-box').hidden = false;
+  state.quizIdx = 0; state.quizScore = {};
+  renderQuiz();
+  $('quiz-box').scrollIntoView({behavior:'smooth', block:'center'});
+}
+function renderQuiz(){
+  const el = $('quiz-content');
+  if(state.quizIdx < QUIZ.length){
+    const q = QUIZ[state.quizIdx];
+    el.innerHTML = `<p class="quiz-q">${q.q}</p>
+      <div class="quiz-opts">${q.opts.map((o,i)=>`<button class="opt" onclick="answerQuiz(${i})">${o.t}</button>`).join('')}</div>
+      <p class="hint" style="margin:10px 0 0">سؤال ${state.quizIdx+1} من ${QUIZ.length}</p>`;
+  } else {
+    let best = 'oval', bestV = -1;
+    for(const k of SHAPE_ORDER){ const v = state.quizScore[k] || 0; if(v > bestV){ bestV = v; best = k; } }
+    state.manual.shape = best; renderManual();
+    const S = SHAPES[best];
+    el.innerHTML = `<p class="quiz-q">شكل وجهك على الأغلب: ${S.name} 🪞</p>
+      <p class="hint" style="margin:0 0 12px">${S.desc}</p>
+      <button class="btn primary block" onclick="showManualResults()">شوفي التسريحات المناسبة إلك ✨</button>`;
+  }
+}
+function answerQuiz(i){
+  const w = QUIZ[state.quizIdx].opts[i].w;
+  for(const k in w) state.quizScore[k] = (state.quizScore[k] || 0) + w[k];
+  state.quizIdx++; renderQuiz();
+}
+
+/* ============ التفاصيل والطباعة ============ */
+function openDetail(id){
+  if(state.photoMode && state.baseCanvas){ openTryOn(id); return; }
+  const st = STYLES.find(s=>s.id===id); if(!st) return;
+  state.openStyleId = id;
+  fillDetail(st);
+  $('sheet').classList.add('open');
+  $('sheet').querySelector('.panel').scrollTop = 0;
+  document.body.style.overflow = 'hidden';
+}
+function fillDetail(st){
+  const shape = state.shape || 'oval';
+  $('detail-art').innerHTML = styleSVG(shape, st.art, state.hairColor, state.skin);
+  $('detail-name').textContent = st.name;
+  const s = st.shapes[shape] || 0;
+  const best = Object.entries(st.shapes).sort((a,b)=>b[1]-a[1]).slice(0,3).map(k=>SHAPES[k[0]].name).join('، ');
+  const whyTxt = s >= 2 && st.why[shape]
+    ? `<b>ليش تناسب وجهك (${SHAPES[shape].name})؟</b><br>${st.why[shape]}`
+    : `<b>ليش ممكن تناسبك؟</b><br>هال${st.type==='قصة'?'قصة':'تسريحة'} أحسن ما تشيك على: ${best}. وجهك (${SHAPES[shape].name}) ${s>=2?'يناسبها':'مو من الأنسب لها — بس التجربة حرة والتسيق يغير كل شي!'}`;
+  $('detail-why').innerHTML = whyTxt;
+  $('detail-tags').innerHTML = `
+    <span class="tag">${st.type}</span><span class="tag">⏱ ${st.time}</span>${st.diff==='قصة'?'':`<span class="tag">📊 ${st.diff}</span>`}
+    <span class="tag">💇 الطول: ${st.lens.join(' / ')}</span><span class="tag">🧴 الشعر: ${st.tex.join(' / ')}</span>`;
+  $('detail-tools').innerHTML = st.tools.map(t=>`<span class="tool">${t}</span>`).join('');
+  $('detail-steps').innerHTML = st.steps.map(s=>`<li><span>${s}</span></li>`).join('');
+  $('detail-hack').textContent = '💡 ' + st.hack;
+}
+function closeSheet(){
+  $('sheet').classList.remove('open');
+  document.body.style.overflow = '';
+}
+function printStyle(){
+  const st = STYLES.find(s=>s.id===state.openStyleId); if(!st) return;
+  $('print-area').innerHTML = `
+    <h1>${st.name}</h1>
+    <p class="pmeta">${st.type} • المدة: ${st.time} • الصعوبة: ${st.diff}<br>تحتاجين: ${st.tools.join(' • ')}</p>
+    <h2>الخطوات خطوة بخطوة</h2>
+    <ol>${st.steps.map(s=>`<li>${s}</li>`).join('')}</ol>
+    <h2>نصيحة سريعة</h2>
+    <p style="font-size:11pt">${st.hack}</p>`;
+  window.print();
+}
+document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeSheet(); });
+
+/* ============ تشغيل ============ */
+renderManual();
+renderSwatches();
+showScreen('scr-home');
+</script>
+<script>
+'use strict';
+/* ============ محرك التجربة على الصورة (try-on): وجهك ثابت، الشعر بس يتنغير ============ */
+const TRYON_SCALE = 1.35;
+const TRYON_FIT = { sleek:1.15, bunHigh:1.1, bunLow:1.15, ponyHigh:1.18, pixie:1.05, bob:1.2, lob:1.22, halfUp:1.3, frenchBraid:1.3, sideBraid:1.32, curtain:1.32, shag:1.3, waves:1.35, curls:1.32, layers:1.35, vCut:1.35 };
+const hairImgCache = new Map();
+function loadImg(src){
+  return new Promise((res, rej)=>{ const i = new Image(); i.onload = ()=>res(i); i.onerror = ()=>rej(new Error('img load')); i.src = src; });
+}
+function shade(hex, p){
+  const n = parseInt(hex.slice(1), 16);
+  const f = v => Math.max(0, Math.min(255, Math.round(v + p*2.55)));
+  return 'rgb(' + f(n>>16) + ',' + f((n>>8)&255) + ',' + f(n&255) + ')';
+}
+function hairOnlySVG(artKey, colorId, layer){
+  const c = HAIR_COLORS.find(h=>h.id===colorId) || HAIR_COLORS[1];
+  const art = (ART[artKey] || ART.cap)(c, SKINS[0], 'oval');
+  const raw = layer === 'back' ? (art.back||'') : (art.front||'') + (art.extra||'');
+  const body = raw.split(c.b).join('url(#hg)');
+  return '<svg xmlns="http://www.w3.org/2000/svg" width="200" height="210" viewBox="0 0 200 210">'
+    + '<defs><linearGradient id="hg' + layer + '" x1="0" y1="0" x2="0" y2="1">'
+    + '<stop offset="0" stop-color="' + shade(c.b, 24) + '"/>'
+    + '<stop offset=".5" stop-color="' + c.b + '"/>'
+    + '<stop offset="1" stop-color="' + shade(c.b, -22) + '"/>'
+    + '</linearGradient></defs>'
+    + body.split('url(#hg)').join('url(#hg' + layer + ')')
+    + '</svg>';
+}
+function tryHairImage(artKey, colorId, layer){
+  const key = artKey + '|' + colorId + '|' + (layer||'all');
+  if(hairImgCache.has(key)) return Promise.resolve(hairImgCache.get(key));
+  return loadImg('data:image/svg+xml;charset=utf-8,' + encodeURIComponent(hairOnlySVG(artKey, colorId, layer)))
+    .then(img => { hairImgCache.set(key, img); return img; });
+}
+function headAnchor(lm, W, H){
+  if(!lm || !lm.length) return { x: W/2, y: H*0.22, s: (W*0.3)/108, rot: 0, chin: H*0.22 + (W*0.3)/108*108*1.45 };
+  const P = lm;
+  const ex1 = (P[36].x+P[39].x)/2, ey1 = (P[36].y+P[39].y)/2;
+  const ex2 = (P[42].x+P[45].x)/2, ey2 = (P[42].y+P[45].y)/2;
+  const browY = (P[21].y+P[22].y)/2, chinY = P[8].y;
+  const faceW = (Math.hypot(P[1].x-P[15].x, P[1].y-P[15].y) + Math.hypot(P[2].x-P[14].x, P[2].y-P[14].y))/2;
+  return { x:(ex1+ex2)/2, y: browY - 0.5*(chinY-browY), s: faceW/108, chin: chinY, rot: Math.atan2(ey2-ey1, ex2-ex1) };
+}
+let tryOff = null;
+function drawHairOn(ctx, k, artKey, colorId, t, ox, oy){
+  const a = state.anchor || {x:0, y:0, s:1, rot:0, chin:200};
+  const main = ctx.canvas;
+  if(!tryOff) tryOff = document.createElement('canvas');
+  if(tryOff.width !== main.width || tryOff.height !== main.height){ tryOff.width = main.width; tryOff.height = main.height; }
+  const octx = tryOff.getContext('2d');
+  octx.clearRect(0, 0, tryOff.width, tryOff.height);
+  return Promise.all([tryHairImage(artKey, colorId, 'back'), tryHairImage(artKey, colorId, 'front')]).then(pair=>{
+    const backImg = pair[0], frontImg = pair[1];
+    octx.save();
+    octx.translate(((a.x + (t.dx||0)) - (ox||0))*k, ((a.y + (t.dy||0)) - (oy||0))*k);
+    octx.rotate(a.rot || 0);
+    const unit = a.s * (TRYON_FIT[artKey] || TRYON_SCALE) * (t.u||1) * k;
+    octx.drawImage(backImg, -100*unit, -40*unit, 200*unit, 210*unit);
+    octx.restore();
+    /* ثقب الوجه بس بالطبقة الخلفية — ثابت على وجهك بالصورة: الوجه ما يتنغير أبداً */
+    const chin = a.chin || (a.y + a.s*108*1.45);
+    const faceCy = a.y + (chin - a.y)*0.655;
+    const rx = a.s*55, ry = (chin - a.y)*0.375;
+    octx.save();
+    octx.translate((a.x - (ox||0))*k, (faceCy - (oy||0))*k);
+    octx.rotate(a.rot || 0);
+    octx.globalCompositeOperation = 'destination-out';
+    octx.beginPath();
+    octx.ellipse(0, 0, rx*k, ry*k, 0, 0, Math.PI*2);
+    octx.fill();
+    octx.restore();
+    ctx.drawImage(tryOff, 0, 0);
+    /* الغرة والستائر فوق الوجه — بدون ثقب */
+    ctx.save();
+    ctx.translate(((a.x + (t.dx||0)) - (ox||0))*k, ((a.y + (t.dy||0)) - (oy||0))*k);
+    ctx.rotate(a.rot || 0);
+    ctx.drawImage(frontImg, -100*unit, -40*unit, 200*unit, 210*unit);
+    ctx.restore();
+  });
+}
+function buildCrop(){
+  const W = state.baseCanvas.width, H = state.baseCanvas.height, a = state.anchor;
+  const faceW = a.s*108;
+  let fcx = a.x;
+  if(state.landmarks && state.landmarks.length){
+    const P = state.landmarks;
+    let minX=1e9, maxX=-1e9, minY=1e9, maxY=-1e9;
+    for(const p of P){ if(p.x<minX)minX=p.x; if(p.x>maxX)maxX=p.x; if(p.y<minY)minY=p.y; if(p.y>maxY)maxY=p.y; }
+    fcx = (minX+maxX)/2;
+  }
+  const cw = Math.min(W, Math.max(160, faceW*1.9));
+  const ch = cw*1.05;
+  const cx0 = Math.max(0, Math.min(W-cw, fcx - cw/2));
+  const cy0 = Math.max(0, Math.min(H-ch, a.y - ch*0.28));
+  const cv = document.createElement('canvas');
+  cv.width = 320; cv.height = Math.round(320*ch/cw);
+  const k = 320/cw;
+  cv.getContext('2d').drawImage(state.baseCanvas, cx0, cy0, cw, ch, 0, 0, cv.width, cv.height);
+  state.crop = {cv, k, cx0, cy0};
+}
+function photoCardHTML(st, shape){
+  const s = st.shapes[shape] || 0;
+  const badge = s >= 3 ? ['', 'مثالية لوجهك'] : s === 2 ? ['mid', 'مناسبة لوجهك'] : ['low', 'تقدرين تجربينها'];
+  return `<button class="style-card" onclick="openTryOn('${st.id}')">
+    <span class="badge ${badge[0]}">${badge[1]}</span>
+    <div class="art"><canvas id="pc-${st.id}"></canvas></div>
+    <h4>${st.name}</h4>
+    <div class="meta"><span class="chip ${st.type==='قصة'?'cut':''}">${st.type}</span><span class="chip">⏱ ${st.time}</span></div>
+  </button>`;
+}
+async function renderTryGrid(list){
+  if(!state.crop || !state.baseCanvas) return;
+  const {cv, k, cx0, cy0} = state.crop;
+  const t0 = {dx:0, dy:0, u:1};
+  for(const x of list){
+    const el = document.getElementById('pc-' + x.st.id);
+    if(!el) continue;
+    el.width = cv.width; el.height = cv.height;
+    const ctx = el.getContext('2d');
+    ctx.drawImage(cv, 0, 0);
+    try{ await drawHairOn(ctx, k, x.st.art, state.hairColor, t0, cx0, cy0); }catch(e){}
+  }
+}
+function openTryOn(id){
+  const st = STYLES.find(s=>s.id===id); if(!st || !state.baseCanvas) return;
+  state.openStyleId = id;
+  state.try = {dx:0, dy:0, u:1};
+  $('try-name').textContent = st.name + ' — على صورتك 📸';
+  $('try-size').value = 100;
+  fillTryInfo(st);
+  showScreen('scr-tryon');
+  renderTryEditor();
+}
+function fillTryInfo(st){
+  const shape = state.shape || 'oval';
+  const s = st.shapes[shape] || 0;
+  const best = Object.entries(st.shapes).sort((a,b)=>b[1]-a[1]).slice(0,3).map(k=>SHAPES[k[0]].name).join('، ');
+  $('try-why').innerHTML = s >= 2 && st.why[shape]
+    ? `<b>ليش تناسب وجهك (${SHAPES[shape].name})؟</b><br>${st.why[shape]}`
+    : `<b>ليش ممكن تناسبك؟</b><br>هال${st.type==='قصة'?'قصة':'تسريحة'} أحسن ما تشيك على: ${best}. وجهك (${SHAPES[shape].name}) ${s>=2?'يناسبها':'مو من الأنسب لها — بس التجربة حرة والتسيق يغير كل شي!'}`;
+  $('try-tools').innerHTML = st.tools.map(t=>`<span class="tool">${t}</span>`).join('');
+  $('try-steps').innerHTML = st.steps.map(s=>`<li><span>${s}</span></li>`).join('');
+  $('try-hack').textContent = '💡 ' + st.hack;
+}
+function closeTry(){
+  if(state.lastShape) showResult(state.lastShape, state.lastFilters, state.photoMode, false);
+  else showScreen('scr-result');
+}
+let tryRaf = 0;
+function renderTryEditor(){
+  if(tryRaf) cancelAnimationFrame(tryRaf);
+  tryRaf = requestAnimationFrame(async ()=>{
+    tryRaf = 0;
+    const st = STYLES.find(s=>s.id===state.openStyleId);
+    if(!st || !state.baseCanvas) return;
+    const cv = $('try-canvas');
+    cv.width = state.baseCanvas.width; cv.height = state.baseCanvas.height;
+    const ctx = cv.getContext('2d');
+    ctx.drawImage(state.baseCanvas, 0, 0);
+    try{ await drawHairOn(ctx, 1, st.art, state.hairColor, state.try, 0, 0); }catch(e){}
+  });
+}
+function resetTry(){ state.try = {dx:0, dy:0, u:1}; $('try-size').value = 100; renderTryEditor(); }
+function saveTry(){
+  const st = STYLES.find(s=>s.id===state.openStyleId);
+  if(!st || !state.baseCanvas) return;
+  const tmp = document.createElement('canvas');
+  tmp.width = state.baseCanvas.width; tmp.height = state.baseCanvas.height;
+  const ctx = tmp.getContext('2d');
+  ctx.drawImage(state.baseCanvas, 0, 0);
+  drawHairOn(ctx, 1, st.art, state.hairColor, state.try, 0, 0).then(()=>{
+    tmp.toBlob(b=>{
+      if(!b) return;
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(b);
+      a.download = 'tasrihati-' + st.id + '.png';
+      a.click();
+      setTimeout(()=>URL.revokeObjectURL(a.href), 3000);
+      toast('انحفظت الصورة 📥 — شوفها بتنزيلات جهازك');
+    }, 'image/png');
+  });
+}
+async function tryPhotoFromManual(){
+  if(!state.lastPhoto){ toast('أول حطي صورة أو صوري روحك 📸'); startAuto(); return; }
+  try{
+    const img = await loadImg(state.lastPhoto);
+    const s = Math.min(1, 800/Math.max(img.width, img.height));
+    const cv = document.createElement('canvas');
+    cv.width = Math.max(1, Math.round(img.width*s)); cv.height = Math.max(1, Math.round(img.height*s));
+    cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
+    state.baseCanvas = cv;
+    state.landmarks = null;
+    try{
+      if(await ensureAPI()){
+        const det = await faceapi.detectSingleFace(cv, new faceapi.TinyFaceDetectorOptions({inputSize:416, scoreThreshold:.4})).withFaceLandmarks();
+        if(det) state.landmarks = det.landmarks.positions;
+      }
+    }catch(e){ /* بدون كشف — السحب اليدوي يكفي */ }
+    state.anchor = headAnchor(state.landmarks, cv.width, cv.height);
+    state.photoMode = true;
+    showResult(state.manual.shape || 'oval', (state.manual.len||state.manual.tex)?{len:state.manual.len, tex:state.manual.tex}:null, true, false);
+    toast('هذي صورتك — اسحبي التسريحة وحطيها فوق راسك بالضبط 👆');
+  }catch(e){ toast('ما قدرنا نحمّل الصورة، جربي ثانية'); }
+}
+/* تحريك التسريحة بالسحب (بالصب) + عجلة الفأرة + شريحة الحجم */
+(function(){
+  const cv = document.getElementById('try-canvas');
+  if(!cv) return;
+  let drag = false, lx = 0, ly = 0;
+  cv.addEventListener('pointerdown', e=>{
+    drag = true; lx = e.clientX; ly = e.clientY;
+    try{ cv.setPointerCapture(e.pointerId); }catch(_){}
+    cv.style.cursor = 'grabbing';
+  });
+  cv.addEventListener('pointermove', e=>{
+    if(!drag) return;
+    const r = cv.getBoundingClientRect();
+    const k = r.width ? cv.width/r.width : 1;
+    state.try.dx += (e.clientX-lx)*k;
+    state.try.dy += (e.clientY-ly)*k;
+    lx = e.clientX; ly = e.clientY;
+    renderTryEditor();
+  });
+  const end = ()=>{ drag = false; cv.style.cursor = 'grab'; };
+  cv.addEventListener('pointerup', end);
+  cv.addEventListener('pointercancel', end);
+  cv.addEventListener('wheel', e=>{
+    e.preventDefault();
+    state.try.u = Math.max(.6, Math.min(1.6, state.try.u * (e.deltaY > 0 ? .95 : 1.05)));
+    $('try-size').value = Math.round(state.try.u*100);
+    renderTryEditor();
+  }, {passive:false});
+})();
+document.addEventListener('input', e=>{
+  if(e.target && e.target.id === 'try-size'){ state.try.u = e.target.value/100; renderTryEditor(); }
+});
+</script>
+</body>
+</html>
